@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PPTX → ProPresenter 변환기 (웹 맛보기) — Sulhee Series</title>
+  <title>PPTX → ProPresenter Converter (Web Trial) — Sulhee Series</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
@@ -5725,7 +5725,7 @@
   function showTrialNotice(){
     var t=document.getElementById('webTrialToast');
     if(!t){ t=document.createElement('div'); t.id='webTrialToast'; document.body.appendChild(t); }
-    t.textContent='웹 맛보기에서는 저장할 수 없습니다. 저장은 앱 버전에서 제공됩니다.';
+    t.textContent='Saving is not available in the web trial. Saving is available in the app edition.';
     t.style.display='block';
     clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display='none'; },2600);
   }
@@ -5735,8 +5735,12 @@
   },true);
   var b=document.createElement('div');
   b.id='webTrialBanner';
-  b.textContent='웹 맛보기 버전입니다 — 변환과 미리보기만 가능하고, 파일 저장과 ProPresenter 설치는 앱 버전에서 제공됩니다. · Web trial: preview only — saving and ProPresenter install are available in the app edition.';
+  b.textContent='Web trial — conversion and preview only. Saving files and ProPresenter install are available in the app edition.';
   document.body.prepend(b);
+  var la=document.createElement('a');
+  la.href='index-ko.html'; la.textContent='한국어';
+  la.style.cssText='position:fixed;top:8px;right:12px;z-index:10001;color:#fff;font-size:13px;background:rgba(0,0,0,.25);padding:2px 8px;border-radius:6px;text-decoration:none';
+  document.body.appendChild(la);
 })();
 </script>
 </body>
