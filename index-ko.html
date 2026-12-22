@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설희 시리즈 — 앱 &amp; 웹</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; margin: 0; color: #222; background: #faf9fc; }
+  header { background: #5e35b1; color: #fff; padding: 48px 20px 36px; text-align: center; }
+  header h1 { margin: 0 0 8px; font-size: 32px; }
+  header p { margin: 0; opacity: .85; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 56px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .col h2.col-title { color: #4527a0; border-bottom: 2px solid #e6e1f0; padding-bottom: 8px; margin: 0 0 16px; }
+  .app { background: #fff; border: 1px solid #e6e1f0; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .app h3 { margin-top: 0; color: #4527a0; }
+  a { color: #5e35b1; }
+  .open-btn { display: inline-block; background: #5e35b1; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+  .note { color: #888; font-size: 14px; }
+  .lang { text-align: right; max-width: 1080px; margin: 0 auto; padding: 12px 20px 0; font-size: 14px; }
+  footer { text-align: center; color: #888; font-size: 14px; padding: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>설희 시리즈</h1>
+  <p>작고 정직한 개인용 도구들 — 왼쪽은 앱, 오른쪽은 웹</p>
+</header>
+<nav class="lang"><a href="index.html">English</a> | 한국어</nav>
+<main>
+  <div class="cols">
+    <div class="col">
+      <h2 class="col-title">앱</h2>
+      <section class="app">
+        <h3>말글 (Malgeul)</h3>
+        <p>말하면 글이 되는 음성 받아쓰기 앱입니다. 사용자가 직접 운영하는 전사 서버와 연결해 동작하며, 녹음은 사용자가 지정한 서버로만 전송됩니다.</p>
+        <p>배포: <a href="https://github.com/organist1004/malgeul/releases">GitHub 릴리스</a></p>
+        <p><a href="privacy-malgeul-ko.html">말글 개인정보처리방침</a></p>
+      </section>
+      <section class="app">
+        <h3>설희 폴더싱크 (FolderSync)</h3>
+        <p>휴대폰 폴더와 본인의 Google Drive 폴더를 동기화하는 개인용 앱입니다. 사용자가 고른 폴더만, 본인의 드라이브와만 주고받습니다.</p>
+        <p>배포: <a href="https://github.com/organist1004/foldersync/releases">GitHub 릴리스</a></p>
+        <p><a href="privacy-foldersync-ko.html">폴더싱크 개인정보처리방침</a></p>
+      </section>
+      <section class="app">
+        <h3>PPTX → ProPresenter 변환기 (앱)</h3>
+        <p>예배용 PowerPoint 파일을 ProPresenter 프레젠테이션으로 변환합니다 — 곡·순서별 자동 분리, 가사 추출, 배경 포함. 앱 버전은 .probundle 파일 저장과 ProPresenter 자동 설치까지 제공합니다.</p>
+        <p class="note">유료 앱 · macOS / Windows</p>
+      </section>
+    </div>
+    <div class="col">
+      <h2 class="col-title">웹</h2>
+      <section class="app">
+        <h3>PPTX → ProPresenter 변환기 (웹)</h3>
+        <p>브라우저에서 바로 변환기를 써 보세요 — PPTX 파일을 열면 곡·순서별로 나뉜 변환 결과와 큐 미리보기를 확인할 수 있습니다. 무료 맛보기는 미리보기 전용이며, 파일 저장은 앱 버전에서 제공됩니다.</p>
+        <p><a class="open-btn" href="converter/">웹 변환기 열기</a></p>
+      </section>
+    </div>
+  </div>
+  <section>
+    <h2>문의</h2>
+    <p>개발자: Jaewon Yun<br>이메일: <a href="mailto:organist1004@gmail.com">organist1004@gmail.com</a></p>
+  </section>
+</main>
+<footer>© 2026 Jaewon Yun</footer>
+</body>
+</html>
