@@ -1,40 +1,67 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>설희 시리즈 — 말글 · 폴더싱크</title>
+<title>Sulhee Series — Apps &amp; Web</title>
 <style>
   body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; margin: 0; color: #222; background: #faf9fc; }
   header { background: #5e35b1; color: #fff; padding: 48px 20px 36px; text-align: center; }
   header h1 { margin: 0 0 8px; font-size: 32px; }
   header p { margin: 0; opacity: .85; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 56px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .col h2.col-title { color: #4527a0; border-bottom: 2px solid #e6e1f0; padding-bottom: 8px; margin: 0 0 16px; }
   .app { background: #fff; border: 1px solid #e6e1f0; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-  .app h2 { margin-top: 0; color: #4527a0; }
+  .app h3 { margin-top: 0; color: #4527a0; }
   a { color: #5e35b1; }
+  .open-btn { display: inline-block; background: #5e35b1; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+  .note { color: #888; font-size: 14px; }
+  .lang { text-align: right; max-width: 1080px; margin: 0 auto; padding: 12px 20px 0; font-size: 14px; }
   footer { text-align: center; color: #888; font-size: 14px; padding: 24px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>설희 시리즈</h1>
-  <p>말글 · 폴더싱크 — 작고 정직한 개인용 도구들</p>
+  <h1>Sulhee Series</h1>
+  <p>Small, honest tools for personal use — apps on the left, web on the right</p>
 </header>
+<nav class="lang">English | <a href="index-ko.html">한국어</a></nav>
 <main>
-  <section class="app">
-    <h2>말글 (Malgeul)</h2>
-    <p>말하면 글이 되는 음성 받아쓰기 앱입니다. 사용자가 직접 운영하는 전사 서버와 연결해 동작하며, 녹음은 사용자가 지정한 서버로만 전송됩니다.</p>
-    <p><a href="privacy-malgeul.html">말글 개인정보처리방침</a></p>
-  </section>
-  <section class="app">
-    <h2>설희 폴더싱크 (FolderSync)</h2>
-    <p>휴대폰 폴더와 본인의 Google Drive 폴더를 동기화하는 개인용 앱입니다. 사용자가 고른 폴더만, 본인의 드라이브와만 주고받습니다.</p>
-    <p><a href="privacy-foldersync.html">폴더싱크 개인정보처리방침</a></p>
-  </section>
+  <div class="cols">
+    <div class="col">
+      <h2 class="col-title">Apps</h2>
+      <section class="app">
+        <h3>Malgeul</h3>
+        <p>A voice dictation app that turns speech into text. It works with a transcription server that you run yourself, and recordings are sent only to the server you specify.</p>
+        <p>Download: <a href="https://github.com/organist1004/malgeul/releases">GitHub Releases</a></p>
+        <p><a href="privacy-malgeul.html">Malgeul Privacy Policy</a></p>
+      </section>
+      <section class="app">
+        <h3>Sulhee FolderSync</h3>
+        <p>A personal app that syncs folders on your phone with your own Google Drive folders. Only the folders you choose, only with your own Drive.</p>
+        <p>Download: <a href="https://github.com/organist1004/foldersync/releases">GitHub Releases</a></p>
+        <p><a href="privacy-foldersync.html">FolderSync Privacy Policy</a></p>
+      </section>
+      <section class="app">
+        <h3>PPTX → ProPresenter Converter (App)</h3>
+        <p>Converts worship PowerPoint files into ProPresenter presentations — split by song and section, with lyrics extracted and backgrounds included. The app edition saves .probundle files and installs them into ProPresenter for you.</p>
+        <p class="note">Paid app · macOS / Windows</p>
+      </section>
+    </div>
+    <div class="col">
+      <h2 class="col-title">Web</h2>
+      <section class="app">
+        <h3>PPTX → ProPresenter Converter (Web)</h3>
+        <p>Try the converter right in your browser — load a PPTX file and see it split and converted, with a live preview of every cue. This free trial is preview-only; saving files is available in the app edition.</p>
+        <p><a class="open-btn" href="converter/">Open the web converter</a></p>
+      </section>
+    </div>
+  </div>
   <section>
-    <h2>문의</h2>
-    <p>개발자: Jaewon Yun<br>이메일: <a href="mailto:organist1004@gmail.com">organist1004@gmail.com</a></p>
+    <h2>Contact</h2>
+    <p>Developer: Jaewon Yun<br>Email: <a href="mailto:organist1004@gmail.com">organist1004@gmail.com</a></p>
   </section>
 </main>
 <footer>© 2026 Jaewon Yun</footer>
