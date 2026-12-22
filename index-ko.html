@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+  if(localStorage.getItem('sulhee-lang')==='en'){location.replace('index.html');}
+}catch(e){}})();
+</script>
+
 <title>설희 시리즈 — 앱 &amp; 웹</title>
 <style>
   body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; margin: 0; color: #222; background: #faf9fc; }
@@ -27,7 +33,7 @@
   <h1>설희 시리즈</h1>
   <p>작고 정직한 개인용 도구들 — 왼쪽은 앱, 오른쪽은 웹</p>
 </header>
-<nav class="lang"><a href="index.html">English</a> | 한국어</nav>
+<nav class="lang"><a href="index.html" onclick="try{localStorage.setItem('sulhee-lang','en')}catch(e){}">English</a> | 한국어</nav>
 <main>
   <div class="cols">
     <div class="col">

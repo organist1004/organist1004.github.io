@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+  var pref=localStorage.getItem('sulhee-lang');
+  if(pref==='ko'){location.replace('index-ko.html');return;}
+  if(pref==='en'){return;}
+  var langs=navigator.languages||[navigator.language||'en'];
+  for(var i=0;i<langs.length;i++){if(/^ko/i.test(langs[i])){location.replace('index-ko.html');return;}}
+}catch(e){}})();
+</script>
+
 <title>Sulhee Series — Apps &amp; Web</title>
 <style>
   body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; margin: 0; color: #222; background: #faf9fc; }
@@ -27,7 +37,7 @@
   <h1>Sulhee Series</h1>
   <p>Small, honest tools for personal use — apps on the left, web on the right</p>
 </header>
-<nav class="lang">English | <a href="index-ko.html">한국어</a></nav>
+<nav class="lang">English | <a href="index-ko.html" onclick="try{localStorage.setItem('sulhee-lang','ko')}catch(e){}">한국어</a></nav>
 <main>
   <div class="cols">
     <div class="col">
