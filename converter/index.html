@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PPT2Pro Web Preview v0.9.13 — PPTX → ProPresenter</title>
+  <title>PPT2Pro Web Preview v0.9.14 — PPTX → ProPresenter</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
@@ -405,7 +405,7 @@
         <div>
           <h1 class="brand-title">
             PPT2Pro
-            <span class="badge-pill" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.45);">v0.9.13</span>
+            <span class="badge-pill" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.45);">v0.9.14</span>
             <span class="badge-pill" style="background:rgba(148,163,184,0.16);color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);">PPTX → ProPresenter 변환기</span>
             <span class="badge-pill">미리보기 전용</span>
           </h1>
@@ -985,7 +985,7 @@
         ocrCache: {},
         omittedEmfCount: 0
       };
-      // v0.9.13: Canonical Choir Text Template (1920x1080 coordinates)
+      // v0.9.14: Canonical Choir Text Template (1920x1080 coordinates)
       const CANONICAL_CHOIR_STYLE = {
         fontFamily: 'KoPubWorldDotumPL',
         fontFallback: 'KoPubWorldDotum_Pro',
@@ -1006,7 +1006,7 @@
 
 
       // =========================================================================
-      // v0.9.13: Library Duplicate Check & Reuse + Verified Auto-Install Gate
+      // v0.9.14: Library Duplicate Check & Reuse + Verified Auto-Install Gate
       // =========================================================================
       function normalizeProLibName(raw) {
         let s = cleanHymnTitle(String(raw || '').normalize('NFC').trim());
@@ -2084,7 +2084,7 @@
         return em;
       }
 
-      // v0.9.13: Calibrated text overflow estimator matching ProPresenter target-canvas metrics.
+      // v0.9.14: Calibrated text overflow estimator matching ProPresenter target-canvas metrics.
       // - Uses target-resolution pt->px (targetH / 1080) instead of double-multiplying by fontScale * 1.333.
       // - Uses proportional Hangul/Latin/digit/space width coefficients.
       // - Does NOT multiply single-line height by extra lineHeightMult leading.
@@ -2444,12 +2444,12 @@
         if (videos.length === 0) return null;
         const name = videos[0];
         const isUnsupported = /\.(wmv|avi)$/i.test(name);
-        // v0.9.13 canonical rule (정본_언약.pro): keep ALL video backgrounds at volume=1.0 (do not auto-mute)
+        // v0.9.14 canonical rule (정본_언약.pro): keep ALL video backgrounds at volume=1.0 (do not auto-mute)
         return { fileName: name.split('/').pop(), isUnsupported, volume: 1.0, playbackBehavior: 3 };
       }
 
 
-      // v0.9.13: Title/cover cues -> image mode (no rebuilt title text boxes or misaligned decorative lines).
+      // v0.9.14: Title/cover cues -> image mode (no rebuilt title text boxes or misaligned decorative lines).
       // Exceptions (variable text overlays ONLY):
       //   - "주일예배 타이틀": keep ONLY the date text box editable.
       //   - "성경봉독 타이틀": keep ONLY the weekly scripture reference text box editable.
@@ -2609,8 +2609,8 @@
         }
         return fileName;
       }
-      // v0.9.13: Fallback OCR title extraction for generic titles ("찬양 2" -> "왕이 나셨다", "특송" -> "언약")
-      // v0.9.13: Strip orphan leading digit/music-symbol OCR noise before hymn numbers (e.g. "5 64장" -> "64장")
+      // v0.9.14: Fallback OCR title extraction for generic titles ("찬양 2" -> "왕이 나셨다", "특송" -> "언약")
+      // v0.9.14: Strip orphan leading digit/music-symbol OCR noise before hymn numbers (e.g. "5 64장" -> "64장")
       function cleanHymnTitle(raw) {
         let s = String(raw || '').normalize('NFC').trim();
         if (!s) return '';
@@ -2834,7 +2834,7 @@
         else pres._titleFallbackReason = 'no_matching_candidate';
 
         try {
-          console.log(`[v0.9.13 제목 진단] ${pres.title || '(제목 없음)'}: ${pres._titleFallbackReason}`, { foundAnyImage, foundAnyCache, totalRawLines, totalNonEmptyLines, totalFilteredBoilerplate });
+          console.log(`[v0.9.14 제목 진단] ${pres.title || '(제목 없음)'}: ${pres._titleFallbackReason}`, { foundAnyImage, foundAnyCache, totalRawLines, totalNonEmptyLines, totalFilteredBoilerplate });
         } catch (_) {}
         return '';
       }
@@ -3640,7 +3640,7 @@
 
           const detected = !isWorship ? null : detectSectionFromText(allSlideText);
           if (detected) lastSection = detected;
-          // v0.9.13: Full separated title-cue parity with macOS v0.9.13 (canonical 179 cues: 02=18, 13=11, 15=4 + all hymns):
+          // v0.9.14: Full separated title-cue parity with macOS v0.9.14 (canonical 179 cues: 02=18, 13=11, 15=4 + all hymns):
           // if worship slide 0 already has an OCR lyric subtitle layer, never collapse it into '제목';
           // let cues.unshift() emit a separate title-only cue 1 while keeping verse-1 lyrics as cue 2.
           const hasSubtitleOnFirstSlide = sIdx === 0 && pres.category === 'worship'
@@ -3770,7 +3770,7 @@
           });
         }
 
-        // v0.9.13 P0: Canonical 4-stage cue flow for worship/choir songs
+        // v0.9.14 P0: Canonical 4-stage cue flow for worship/choir songs
         // [00] 외부 표지 큐 (3분할 하단 바 y=922.4) -> [01] 곡 제목 큐 (110pt/60pt) -> [02..N-1] 가사 큐 (제목 01..NN) -> [N] 빈 송출 클리어 큐
         const isWorshipOrChoir = (pres.category === 'worship' || pres.category === 'choir') && !/타이틀/.test(presTitle) && pres.category !== 'order';
         if (state.autoCoverCue && isWorshipOrChoir && cues.length > 0) {
@@ -3946,7 +3946,7 @@
         // Core fix 4: move any text element completely occluded by an opaque full-bleed image in front of it
         const zFixedCount = fixOpaqueFullBleedOcclusion(cues);
         pres._zOrderFixedCount = zFixedCount;
-        // Core fix 5 (v0.9.13): auto-fit BEFORE emitting badge; if still > 1.15 on >3-line text, split cue
+        // Core fix 5 (v0.9.14): auto-fit BEFORE emitting badge; if still > 1.15 on >3-line text, split cue
         // while keeping 3-line stanzas intact as a single cue. Badge is strictly a last resort.
         for (let ci = 0; ci < cues.length; ci++) {
           const c = cues[ci];
@@ -4003,7 +4003,7 @@
         s = s.replace(/(?:[가-힣]\s+){2,}[가-힣]/g, (m) => m.replace(/\s+/g, ''));
         // Common OCR typos & hymn phrase spacing observed on worship sheet music
         s = s.replace(/엄-?드려/g, '엎드려');
-        // v0.9.13: Fix duplicate syllable phrase & broken parenthesis OCR artifacts (e.g. 64장 기뻐하며 경배하세)
+        // v0.9.14: Fix duplicate syllable phrase & broken parenthesis OCR artifacts (e.g. 64장 기뻐하며 경배하세)
         s = s.replace(/기뻐하며\s*경배\s+경배하/g, '기뻐하며 경배하');
         s = s.replace(/의\s*주\s*하\s*\(\s*나님/g, '의 주 하나님');
         s = s.replace(/하\s*\(\s*나님/g, '하나님');
@@ -5052,8 +5052,25 @@
       function buildRtfBytes(paragraphs, fontScale, modeOverride) {
         const fonts = [];
         const fontIndex = {};
-        const colors = [];
-        const colorIndex = {};
+        // Canonical RTF color table (1-based; index 0 is auto-color ';' and NEVER referenced via \cf0)
+        // \cf1=white(255,255,255), \cf2=black(0,0,0), \cf3=gray(67,67,67), \cf4=red(255,0,0), \cf5=blue(0,0,255)
+        const colors = ['FFFFFF', '000000', '434343', 'FF0000', '0000FF'];
+        const colorIndex = {
+          'FFFFFF': 1,
+          '000000': 2,
+          '434343': 3,
+          'FF0000': 4,
+          '0000FF': 5,
+        };
+
+        const normalizeHexColor = (hex) => {
+          const raw = String(hex || '').trim().replace(/^#/, '').toUpperCase();
+          if (/^[0-9A-F]{6}$/.test(raw)) return raw;
+          if (/^[0-9A-F]{3}$/.test(raw)) return raw.split('').map((ch) => ch + ch).join('');
+          return '000000';
+        };
+
+        const toCssRgbComp = (v) => Math.round((Math.max(0, Math.min(255, v)) / 255) * 100000);
 
         const ensureFont = (f) => {
           const name = resolveMappedFont(f);
@@ -5062,14 +5079,18 @@
         };
 
         const ensureColor = (hex) => {
-          const key = (hex || 'FFFFFF').toUpperCase();
-          if (colorIndex[key] === undefined) { colorIndex[key] = colors.length + 1; colors.push(key); }
-          return colorIndex[key];
+          const key = normalizeHexColor(hex);
+          if (colorIndex[key] === undefined) {
+            colorIndex[key] = colors.length + 1;
+            colors.push(key);
+          }
+          const idx = colorIndex[key];
+          return (Number.isFinite(idx) && idx >= 1) ? idx : 2;
         };
 
         ensureFont('Apple SD Gothic Neo');
         paragraphs.forEach((p) => {
-          p.runs.forEach((r) => {
+          (p.runs || []).forEach((r) => {
             if (!r.isBreak) { ensureFont(r.fontFamily); ensureColor(r.color); }
           });
         });
@@ -5078,6 +5099,10 @@
         const colorTbl = colors.map((hex) => {
           const [r, g, b] = hexToRgbTuple(hex);
           return `\\red${r}\\green${g}\\blue${b};`;
+        }).join('');
+        const expandedColorTbl = colors.map((hex) => {
+          const [r, g, b] = hexToRgbTuple(hex);
+          return `\\cssrgb\\c${toCssRgbComp(r)}\\c${toCssRgbComp(g)}\\c${toCssRgbComp(b)};`;
         }).join('');
 
         let body = '';
@@ -5097,12 +5122,13 @@
           }
           body += `\\pard${alignCmd}${hangCmd}\\pardirnatural\\partightenfactor0\\sb${sbTwips}\\sa${saTwips}\\sl${slMult}\\slmult1\\uc1 `;
 
-          if (p.runs.length === 0) body += ' ';
+          if (!p.runs || p.runs.length === 0) body += '\\cf2 ';
           else {
             p.runs.forEach((r) => {
               if (r.isBreak) { body += '\\line '; return; }
               const fIdx = ensureFont(r.fontFamily);
-              const cIdx = ensureColor(r.color);
+              const rawIdx = ensureColor(r.color);
+              const cIdx = (Number.isFinite(rawIdx) && rawIdx >= 1) ? rawIdx : 2;
               const scaledPt = Math.max(8, Math.round(r.fontSizePt * fontScale));
               const fs = scaledPt * 2;
               const b = r.bold ? '\\b' : '\\b0';
@@ -5115,7 +5141,10 @@
           if (pIdx < paragraphs.length - 1) body += '\\par\n';
         });
 
-        const rtfStr = `{\\rtf1\\ansi\\ansicpg949\\cocoartf2580\\cocoasubrtf210\n{\\fonttbl${fontTbl}}\n{\\colortbl;${colorTbl}}\n{\\*\\listtable}{\\*\\listoverridetable}\n${body}}`;
+        // Hard guard: never allow RTF auto-color \cf0 in body output
+        body = body.replace(/\\cf0(?![0-9])/g, '\\cf2');
+
+        const rtfStr = `{\\rtf1\\ansi\\ansicpg949\\cocoartf2580\\cocoasubrtf210\n{\\fonttbl${fontTbl}}\n{\\colortbl;${colorTbl}}\n{\\*\\expandedcolortbl;${expandedColorTbl}}\n{\\*\\listtable}{\\*\\listoverridetable}\n${body}}`;
         return new TextEncoder().encode(rtfStr);
       }
 
@@ -5925,13 +5954,13 @@
 
   <script>
     // =========================================================================
-    // PPT2Pro v0.9.13 Internationalization (EN / KO)
+    // PPT2Pro v0.9.14 Internationalization (EN / KO)
     // Priority: 1) ?lang=en|ko query  2) localStorage('ppt2pro_lang')  3) navigator.language(s) (ko* -> ko, else en)
     // Note: Actual PPTX / scripture / hymn lyric content inside slides is NEVER translated.
     // =========================================================================
     const I18N = {
       en: {
-        docTitle: 'PPT2Pro Web Preview v0.9.13 — PPTX → ProPresenter',
+        docTitle: 'PPT2Pro Web Preview v0.9.14 — PPTX → ProPresenter',
         ocrNoticeText: "OCR Notice: With today's technology, OCR cannot yet recognize every character perfectly. Lyrics recognized from sheet music images may contain misread characters and broken spacing, so please check every line against the original and correct the text yourself before using it. For songs with official lyrics (e.g., hymnals), pasting the lyrics into the 'Paste original lyrics' box and using auto-distribution is more reliable than OCR alone.",
         previewOnlyTitle: 'Preview Only — Save & Install Require Desktop App',
         previewOnlyBody: 'File export (.probundle / .pro / .zip) and ProPresenter library installation are disabled on the web. Download PPT2Pro for macOS or Windows to save and install.',
@@ -6001,7 +6030,7 @@
         guideStep3: '3. Verify media links, font sizes, and slide transitions before service.'
       },
       ko: {
-        docTitle: 'PPT2Pro 웹 미리보기 v0.9.13 — PPTX → ProPresenter',
+        docTitle: 'PPT2Pro 웹 미리보기 v0.9.14 — PPTX → ProPresenter',
         ocrNoticeText: "OCR 안내: 현재 기술로는 OCR이 모든 글자를 완벽하게 인식하지는 못합니다. 악보 이미지에서 인식한 가사에는 잘못 읽힌 글자와 틀어진 띄어쓰기가 섞여 나오므로, 사용 전에 반드시 원본과 한 줄씩 대조하고 틀린 부분은 직접 수정해 주세요. 찬송가처럼 정본 가사가 있는 곡은 OCR보다 '원문 가사 붙여넣기' 후 자동 분배가 더 정확합니다.",
         previewOnlyTitle: '미리보기 전용 — 저장·설치는 데스크톱 앱 전용',
         previewOnlyBody: '웹 버전에서는 .probundle / .pro / .zip 파일 저장과 ProPresenter 설치 기능을 제공하지 않습니다. 실제 저장 및 설치는 PPT2Pro macOS / Windows 앱을 이용해 주세요.',
