@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT2Pro — PPTX → ProPresenter 변환기</title>
+<meta name="description" content="PPT2Pro는 예배용 PowerPoint(찬송가·복음성가·성가대·성경봉독·설교)를 ProPresenter(.pro) 프레젠테이션으로 변환합니다. 무료 웹 미리보기 제공, macOS·Windows용 유료 앱.">
+<style>
+  body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; margin: 0; color: #222; background: #faf9fc; line-height: 1.65; }
+  header { background: #5e35b1; color: #fff; padding: 52px 20px 42px; text-align: center; }
+  header img.icon { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  header h1 { margin: 18px 0 8px; font-size: 36px; letter-spacing: -.5px; }
+  header p { margin: 0; opacity: .88; font-size: 17px; }
+  .lang { text-align: right; max-width: 860px; margin: 0 auto; padding: 12px 20px 0; font-size: 14px; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 20px 56px; }
+  .card { background: #fff; border: 1px solid #e6e1f0; border-radius: 14px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 2px 10px rgba(69,39,160,.05); }
+  .card h2 { color: #4527a0; border-bottom: 2px solid #e6e1f0; padding-bottom: 8px; margin: 0 0 16px; font-size: 22px; }
+  .card p { margin: 0 0 14px; }
+  .card p:last-child { margin-bottom: 0; }
+  .video-card { padding: 14px; }
+  video { width: 100%; max-width: 100%; height: auto; display: block; border-radius: 10px; background: #000; }
+  ul.features { list-style: none; margin: 0; padding: 0; }
+  ul.features li { padding: 9px 0 9px 30px; position: relative; border-bottom: 1px solid #f0edf7; }
+  ul.features li:last-child { border-bottom: none; }
+  ul.features li::before { content: "✓"; position: absolute; left: 2px; color: #5e35b1; font-weight: 700; }
+  ul.features li strong { color: #4527a0; }
+  a { color: #5e35b1; }
+  .open-btn { display: inline-block; background: #5e35b1; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 16px; }
+  .cta { text-align: center; }
+  .note { color: #888; font-size: 14px; }
+  .back { font-size: 14px; }
+  footer { text-align: center; color: #888; font-size: 14px; padding: 24px; }
+</style>
+<link rel="icon" type="image/svg+xml" href="/ppt2pro-icon.svg" />
+</head>
+<body>
+<header>
+  <img class="icon" src="/ppt2pro-icon.svg" alt="PPT2Pro 아이콘">
+  <h1>PPT2Pro</h1>
+  <p>예배용 PowerPoint를 ProPresenter 프레젠테이션으로 — 자동으로 변환합니다.</p>
+</header>
+<nav class="lang"><a href="index.html" onclick="try{localStorage.setItem('sulhee-lang','en')}catch(e){}">English</a> | 한국어</nav>
+<main>
+  <p class="back"><a href="../index-ko.html">← 설희 시리즈 전체 보기</a></p>
+
+  <div class="card video-card">
+    <video controls preload="none" poster="/videos/ppt2pro-promo-ko.jpg" src="/videos/ppt2pro-promo-ko.mp4"></video>
+  </div>
+
+  <section class="card">
+    <h2>PPT2Pro 소개</h2>
+    <p>예배 준비를 하다 보면 매주 PowerPoint(PPTX) 슬라이드를 ProPresenter로 옮기는 작업에 은근히 손이 많이 갑니다. PPT2Pro는 그 반복 작업을 줄이기 위해 만든 변환 도구입니다.</p>
+    <p>찬송가·복음성가·성가대·성경봉독·설교 PPTX를 ProPresenter(.pro) 구조에 맞춰 정리해 주는 것이 목표이고, 아래 웹 페이지에서 브라우저만으로 바로 미리보기를 체험해 보실 수 있습니다. 위의 짧은 영상에서 실제 변환부터 ProPresenter 재생까지 전체 흐름을 확인하실 수 있습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>주요 기능</h2>
+    <ul class="features">
+      <li><strong>유형 자동 구분 및 1:1 슬라이드 매핑</strong> — 찬송가·복음성가·성가대·성경봉독·설교 슬라이드가 누락 없이 ProPresenter 큐 구조에 대응됩니다.</li>
+      <li><strong>악보 이미지 OCR + 원문 가사 자동 분배</strong> — 악보 이미지에서 가사를 읽어오는 기능(PaddleOCR PP-OCRv5)을 지원하며, 찬송가처럼 정본 가사가 있는 곡은 원문 가사를 붙여넣어 자동 분배할 수 있습니다. (현재 OCR 기술 특성상 오인식이나 띄어쓰기 오류가 섞여 나올 수 있으니, 사용 전 원본과 한 줄씩 대조해 확인·수정해 주세요.)</li>
+      <li><strong>타이틀 큐 이미지 보존</strong> — 예배 순서 타이틀 슬라이드의 배경·디자인 이미지를 그대로 유지해 깔끔하게 구성합니다.</li>
+      <li><strong>성경 본문 가독성 정리</strong> — 위첨자 절 번호와 내어쓰기를 자동으로 맞춰 설교·성경봉독 화면이 보기 편합니다.</li>
+      <li><strong>라이브러리 중복 확인</strong> — 기존 곡·항목과 중복되는지 미리 점검할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card cta">
+    <h2>무료 웹 변환기 체험</h2>
+    <p>설치 없이 브라우저에서 PPTX 파일을 열어 곡·순서별로 나뉜 변환 결과와 큐 미리보기를 확인할 수 있습니다.</p>
+    <p><a class="open-btn" href="https://organist.kr/converter/?lang=ko">웹 변환기 열기</a></p>
+    <p class="note">웹 버전은 무료 미리보기 전용입니다. .pro 파일 저장과 ProPresenter 설치는 앱 버전에서 제공됩니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>앱 안내</h2>
+    <p>PPT2Pro는 <strong>macOS·Windows용 유료 앱</strong>입니다. 앱 버전은 .probundle 파일 저장과 ProPresenter 자동 설치까지 제공해, 변환한 프레젠테이션을 주일 아침 바로 열 수 있게 준비해 드립니다.</p>
+  </section>
+</main>
+<footer>© 2026 Jaewon Yun · <a href="../index-ko.html">설희 시리즈</a></footer>
+</body>
+</html>
