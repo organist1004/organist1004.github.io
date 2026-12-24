@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+  var q=new URLSearchParams(location.search).get('lang');
+  if(q==='ko'){localStorage.setItem('sulhee-lang','ko');location.replace('index-ko.html');return;}
+  if(q==='en'){localStorage.setItem('sulhee-lang','en');return;}
+  var pref=localStorage.getItem('sulhee-lang');
+  if(pref==='ko'){location.replace('index-ko.html');return;}
+  if(pref==='en'){return;}
+  var langs=navigator.languages||[navigator.language||'en'];
+  for(var i=0;i<langs.length;i++){if(/^ko/i.test(langs[i])){location.replace('index-ko.html');return;}}
+}catch(e){}})();
+</script>
+<title>Sulhee FolderSync — Two-Way Android &amp; Google Drive Sync</title>
+<meta name="description" content="Sync folders on your Android phone with your own Google Drive in both directions. Originals are deleted only after checksum verification.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/ppt2pro-icon.svg">
+</head>
+<body>
+<header class="sub-hero">
+  <span class="hero-badge">Android · Free · MIT License</span>
+  <h1>Sulhee FolderSync</h1>
+  <p>Two-way folder sync between your Android phone and your own Google Drive — with checksum safeguards against early deletion.</p>
+  <div class="hero-actions">
+    <a class="btn-hero" href="https://github.com/organist1004/foldersync/releases/latest">Download APK (v2.2.15)</a>
+    <a class="btn-hero secondary" href="https://github.com/organist1004/foldersync">GitHub &amp; Setup Guide</a>
+  </div>
+</header>
+<nav class="topbar narrow">
+  <div class="back"><a href="../index.html">← All Sulhee Series apps</a></div>
+  <div class="lang"><strong>English</strong> | <a href="index-ko.html" onclick="try{localStorage.setItem('sulhee-lang','ko')}catch(e){}">한국어</a></div>
+</nav>
+<main class="narrow">
+  <section class="card">
+    <h2>About FolderSync</h2>
+    <p>Sulhee FolderSync connects folders on your Android phone directly to folders in <strong>your own Google Drive</strong>. Put a file in Drive from your computer and it arrives on your phone(s); screenshots and downloads from your phone collect themselves into Drive automatically.</p>
+    <p>There is no developer server. Files move only between your phone and your own Google Drive, using the limited <code>drive.file</code> scope so the app only sees files it created or folders you explicitly picked.</p>
+  </section>
+
+  <section class="card">
+    <h2>Key features &amp; safety rules</h2>
+    <ul class="features">
+      <li><strong>Send (phone → Drive)</strong> — watches your chosen folder (such as Screenshots) and uploads new files within about a minute.</li>
+      <li><strong>Receive (Drive → phone)</strong> — checks every 15 minutes (Android's shortest periodic interval) or immediately when you tap “Receive now”.</li>
+      <li><strong>Checksum verification before delete</strong> — phone originals are deleted only after the uploaded copy on Drive is read back and verified by MD5 checksum.</li>
+      <li><strong>Multi-device cleanup guard</strong> — a Drive original is deleted only after <em>every</em> registered device has received and verified it. If one device hasn't received it yet, it stays.</li>
+      <li><strong>Loop prevention</strong> — the same folder cannot be assigned as both a send and a receive folder.</li>
+      <li><strong>Failure-safe logging</strong> — if anything fails, the file is kept, written to the Log tab, and retried on the next pass.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Screenshots</h2>
+    <div class="shots-grid cols-3">
+      <figure class="shot-item">
+        <img src="images/send.png" alt="FolderSync Send tab configuration" loading="lazy">
+        <figcaption>Send (Phone → Drive)</figcaption>
+      </figure>
+      <figure class="shot-item">
+        <img src="images/receive.jpg" alt="FolderSync Receive tab configuration" loading="lazy">
+        <figcaption>Receive (Drive → Phone)</figcaption>
+      </figure>
+      <figure class="shot-item">
+        <img src="images/log.png" alt="FolderSync Log tab showing sync passes" loading="lazy">
+        <figcaption>Log &amp; diagnostics</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Demo video</h2>
+    <div class="video-placeholder">
+      <div class="play-icon" aria-hidden="true">▶</div>
+      <p>Video coming soon</p>
+      <span>A walkthrough clip will be added here.</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Install, requirements &amp; notes</h2>
+    <div class="meta-grid">
+      <div class="meta-box">
+        <h3>Requirements</h3>
+        <ul class="plain">
+          <li>Android 8.0 (API 26) or later</li>
+          <li>Your own Google account / Google Drive</li>
+          <li>Permissions: <code>drive.file</code> scope only (revoke anytime in Google third-party access settings)</li>
+        </ul>
+      </div>
+      <div class="meta-box">
+        <h3>License &amp; Privacy</h3>
+        <ul class="plain">
+          <li>Free &amp; open source — <a href="https://github.com/organist1004/foldersync/blob/main/LICENSE">MIT License</a></li>
+          <li>No developer server — nothing sent to the developer</li>
+          <li>Latest release: <code>v2.2.15</code></li>
+          <li><a href="https://organist.kr/privacy-foldersync.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin:20px 0 8px;color:var(--primary-dark);font-size:17px;">Setup (about 5 minutes)</h3>
+    <ol class="steps">
+      <li>Download the latest APK from <a href="https://github.com/organist1004/foldersync/releases/latest">GitHub Releases</a> and follow the <a href="https://github.com/organist1004/foldersync/blob/main/docs/setup.en.md">setup guide</a>.</li>
+      <li>Connect your Google account once (requests <code>drive.file</code> permission only).</li>
+      <li>Pick a send pair and/or receive pair with the system folder picker.</li>
+      <li>Turn on watching. If sync feels delayed on your device, use the in-app button to set battery optimization to “Unrestricted”.</li>
+    </ol>
+    <p class="note" style="margin-top:14px;">Distributed directly via GitHub (not the Play Store), so Android may ask to allow installs from this source and Play Protect may show a warning. Verify the download is from the official Releases page.</p>
+    <p class="note" style="margin-top:8px;">Need help or want to send a log? Reach <a href="https://t.me/sulhee_log_bot">@sulhee_log_bot</a> on Telegram (fastest: Log tab → Send log) or open a <a href="https://github.com/organist1004/foldersync/issues">GitHub Issue</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>More in Sulhee Series</h2>
+    <div class="cross-links">
+      <a class="cross-card" href="../malgeul/"><strong>Malgeul</strong><span>Voice dictation transcribed on your own Mac</span></a>
+      <a class="cross-card" href="../cheatkey/"><strong>CheatKey</strong><span>Hold a key to view & click macOS shortcuts</span></a>
+      <a class="cross-card" href="../ppt2pro/"><strong>PPT2Pro</strong><span>Worship PPTX to ProPresenter converter</span></a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Sulhee Series · organist.kr · <a href="../index.html">Sulhee Series</a></footer>
+</body>
+</html>

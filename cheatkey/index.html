@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+  var q=new URLSearchParams(location.search).get('lang');
+  if(q==='ko'){localStorage.setItem('sulhee-lang','ko');location.replace('index-ko.html');return;}
+  if(q==='en'){localStorage.setItem('sulhee-lang','en');return;}
+  var pref=localStorage.getItem('sulhee-lang');
+  if(pref==='ko'){location.replace('index-ko.html');return;}
+  if(pref==='en'){return;}
+  var langs=navigator.languages||[navigator.language||'en'];
+  for(var i=0;i<langs.length;i++){if(/^ko/i.test(langs[i])){location.replace('index-ko.html');return;}}
+}catch(e){}})();
+</script>
+<title>CheatKey — macOS Menu Shortcut Sheet with Click-to-Run</title>
+<meta name="description" content="CheatSheet is gone. CheatKey brings it back, and lets you click to run.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/ppt2pro-icon.svg">
+</head>
+<body>
+<header class="sub-hero">
+  <span class="hero-badge">macOS 14+ · Free Donationware · Source Closed</span>
+  <h1>CheatKey</h1>
+  <p>CheatSheet is gone. CheatKey brings it back, and lets you click to run.</p>
+  <div class="hero-actions">
+    <a class="btn-hero" href="https://github.com/organist1004/sulhee-cheatkey/releases/latest">Download CheatKey (v1.0.4)</a>
+    <a class="btn-hero secondary" href="https://github.com/organist1004/sulhee-cheatkey/releases/tag/v1.0.0">Initial Release (v1.0.0)</a>
+  </div>
+</header>
+<nav class="topbar narrow">
+  <div class="back"><a href="../index.html">← All Sulhee Series apps</a></div>
+  <div class="lang"><strong>English</strong> | <a href="index-ko.html" onclick="try{localStorage.setItem('sulhee-lang','ko')}catch(e){}">한국어</a></div>
+</nav>
+<main class="narrow">
+  <section class="card">
+    <h2>About CheatKey</h2>
+    <p>CheatSheet showed you every menu shortcut of the app in front of you when you held the Command key — until it was discontinued and stopped working on recent macOS versions. CheatKey picks up where it left off and adds what the original never had: <strong>you can click any shortcut in the sheet to run it</strong>.</p>
+    <p>Hold one modifier key to view the front app's menu keyboard shortcuts, customize your trigger key, and release to dismiss. Built for modern macOS with English &amp; Korean UI support.</p>
+  </section>
+
+  <section class="card">
+    <h2>Key features</h2>
+    <ul class="features">
+      <li><strong>Hold to peek</strong> — hold Command (or Control / Option) for half a second to display the shortcut sheet; release to dismiss.</li>
+      <li><strong>Click to execute</strong> — click any item in the sheet to run that menu command right in the front app.</li>
+      <li><strong>Customizable trigger key</strong> — choose Command, Option, or Control, and adjust hold duration from 0.3 to 1.5 seconds.</li>
+      <li><strong>English / Korean UI</strong> — follows your system language, or switch manually in Settings.</li>
+      <li><strong>Launch at login</strong> — optional, off by default.</li>
+      <li><strong>Private by design</strong> — no accounts, no analytics, no network traffic. Menus are read locally via the macOS Accessibility API.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Screenshots</h2>
+    <div class="shots-grid cols-3">
+      <figure class="shot-item desktop">
+        <img src="images/safari.png" alt="CheatKey shortcut overlay over Safari (blurred background)" loading="lazy">
+        <figcaption>Safari shortcuts</figcaption>
+      </figure>
+      <figure class="shot-item desktop">
+        <img src="images/finder.png" alt="CheatKey shortcut overlay over Finder (blurred background)" loading="lazy">
+        <figcaption>Finder shortcuts</figcaption>
+      </figure>
+      <figure class="shot-item desktop">
+        <img src="images/hover.png" alt="CheatKey click-to-run hover state (blurred background)" loading="lazy">
+        <figcaption>Hover &amp; click to run</figcaption>
+      </figure>
+    </div>
+    <p class="note" style="margin-top:12px;">Shown with Korean macOS menus and blurred backgrounds — CheatKey mirrors your app's own menu language and supports both EN/KO UI.</p>
+  </section>
+
+  <section class="card">
+    <h2>Demo video</h2>
+    <div class="video-placeholder">
+      <div class="play-icon" aria-hidden="true">▶</div>
+      <p>Video coming soon</p>
+      <span>A walkthrough clip will be added here.</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Install, requirements &amp; notes</h2>
+    <div class="meta-grid">
+      <div class="meta-box">
+        <h3>Requirements</h3>
+        <ul class="plain">
+          <li>macOS 14 (Sonoma) or later</li>
+          <li>Apple Silicon or Intel</li>
+          <li>Accessibility permission to read front app menus</li>
+        </ul>
+      </div>
+      <div class="meta-box">
+        <h3>Donationware &amp; Privacy</h3>
+        <ul class="plain">
+          <li>Free donationware — source code is not published</li>
+          <li>Signed with Apple Developer ID &amp; notarized by Apple (opens with a double-click, no warnings)</li>
+          <li>No server, no tracking, no third-party code</li>
+          <li><a href="https://organist.kr/privacy-cheatkey.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin:20px 0 8px;color:var(--primary-dark);font-size:17px;">Install</h3>
+    <ol class="steps">
+      <li>Download <code>CheatKey-1.0.4.zip</code> from the <a href="https://github.com/organist1004/sulhee-cheatkey/releases/latest">latest release</a> and unzip it.</li>
+      <li>Move <code>CheatKey.app</code> to your Applications folder and launch it.</li>
+      <li>Open <strong>System Settings → Privacy &amp; Security → Accessibility</strong> and turn on CheatKey. It starts working immediately — no restart needed.</li>
+    </ol>
+    <p class="note" style="margin-top:12px;">CheatKey is free to use. If it saves you time, you can support development with a voluntary donation via <a href="https://www.paypal.com/qrcodes/p2pqrc/Z59MRCA9BJQVC">PayPal</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>More in Sulhee Series</h2>
+    <div class="cross-links">
+      <a class="cross-card" href="../malgeul/"><strong>Malgeul</strong><span>Voice dictation transcribed on your own Mac</span></a>
+      <a class="cross-card" href="../foldersync/"><strong>Sulhee FolderSync</strong><span>Two-way Android ↔ Google Drive folder sync</span></a>
+      <a class="cross-card" href="../ppt2pro/"><strong>PPT2Pro</strong><span>Worship PPTX to ProPresenter converter</span></a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Sulhee Series · organist.kr · <a href="../index.html">Sulhee Series</a></footer>
+</body>
+</html>
