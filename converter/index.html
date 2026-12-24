@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PPT2Pro Web Preview v0.9.10 — PPTX → ProPresenter</title>
+  <title>PPT2Pro Web Preview v0.9.13 — PPTX → ProPresenter</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
@@ -405,7 +405,7 @@
         <div>
           <h1 class="brand-title">
             PPT2Pro
-            <span class="badge-pill" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.45);">v0.9.10</span>
+            <span class="badge-pill" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.45);">v0.9.13</span>
             <span class="badge-pill" style="background:rgba(148,163,184,0.16);color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);">PPTX → ProPresenter 변환기</span>
             <span class="badge-pill">미리보기 전용</span>
           </h1>
@@ -559,7 +559,7 @@
           <div id="ocrProgressBar" style="width:0%;height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);transition:width 0.15s ease;"></div>
         </div>
         <div id="ocrStatusNote" class="hint-text" style="margin:-2px 0 10px;font-size:11px;color:#94a3b8;overflow-wrap:anywhere;"></div>
-        <div id="ocrNoticeBox" style="margin:0 0 10px;padding:10px 12px;border-radius:8px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.55);font-size:13px;line-height:1.55;color:#fde68a;"></div>
+        <div id="ocrNoticeBox" style="margin:0 0 10px;padding:10px 12px;border-radius:8px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.55);font-size:13px;line-height:1.5;color:#fde68a;"></div>
 
         <div id="jumpSummaryBadge" class="hidden" style="margin:-4px 0 10px;padding:6px 10px;border-radius:8px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.35);font-size:11px;color:#fcd34d;"></div>
 
@@ -985,7 +985,7 @@
         ocrCache: {},
         omittedEmfCount: 0
       };
-      // v0.9.10: Canonical Choir Text Template (1920x1080 coordinates)
+      // v0.9.13: Canonical Choir Text Template (1920x1080 coordinates)
       const CANONICAL_CHOIR_STYLE = {
         fontFamily: 'KoPubWorldDotumPL',
         fontFallback: 'KoPubWorldDotum_Pro',
@@ -1006,7 +1006,7 @@
 
 
       // =========================================================================
-      // v0.9.10: Library Duplicate Check & Reuse + Verified Auto-Install Gate
+      // v0.9.13: Library Duplicate Check & Reuse + Verified Auto-Install Gate
       // =========================================================================
       function normalizeProLibName(raw) {
         let s = cleanHymnTitle(String(raw || '').normalize('NFC').trim());
@@ -2084,7 +2084,7 @@
         return em;
       }
 
-      // v0.9.10: Calibrated text overflow estimator matching ProPresenter target-canvas metrics.
+      // v0.9.13: Calibrated text overflow estimator matching ProPresenter target-canvas metrics.
       // - Uses target-resolution pt->px (targetH / 1080) instead of double-multiplying by fontScale * 1.333.
       // - Uses proportional Hangul/Latin/digit/space width coefficients.
       // - Does NOT multiply single-line height by extra lineHeightMult leading.
@@ -2283,26 +2283,60 @@
         return chunks;
       }
 
+      function resolveSermonPresentationTitle(slides, fileName) {
+        const fallback = stripDatePrefix(String(state.songTitle || fileName || 'Presentation').replace(/\.pptx$/i, '').trim());
+        if (slides && slides.length > 0) {
+          const s1 = slides[0];
+          const rawS1 = (typeof getSlidePlainText === 'function' ? getSlidePlainText(s1, false) : '');
+          const s1Lines = String(rawS1 || '').replace(/\u00A0/g, ' ').split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => l.length > 0);
+          // Use S1 first meaningful title line if short/clean and NOT a verse body line ("6 그는 근본...")
+          const first = s1Lines.find((l) => l.length >= 2 && !/^\d+\s*[가-힣]/.test(l) && !/\d{1,3}:\d{1,3}.*\s+.{18,}/.test(l));
+          if (first && first.length <= 50) {
+            return (typeof normalizeBibleRefSpacing === 'function' ? normalizeBibleRefSpacing(first) : first);
+          }
+        }
+        return fallback;
+      }
+
       function detectPresentationMode(slides, fileName) {
         const fn = (fileName || '').toLowerCase();
         if (/설교|말씀|본문|주보|광고|sermon|message|announcement/.test(fn)) return 'sermon';
         if (/찬양|찬송|가사|경배|worship|praise|hymn|ccm/.test(fn)) return 'worship';
         let jumpHits = 0;
         let verseHits = 0;
+        let explicitWorshipHits = 0;
+        let sermonHeadingHits = 0;
+        let bibleRefSlideHits = 0;
+        let hymnHeaderHits = 0;
+        let sheetMusicHits = 0;
         let longTextSlides = 0;
+        const bookRefRe = new RegExp(`(${BIBLE_BOOKS_ALT})\\s*\\d{1,3}\\s*:\\s*\\d{1,3}`, 'i');
         slides.forEach((sl) => {
+          if (typeof hasSheetMusicImage === 'function' && hasSheetMusicImage(sl)) sheetMusicHits++;
           let charCount = 0;
-          sl.elements.forEach((el) => {
+          let hasBibleRef = false;
+          (sl.elements || []).forEach((el) => {
             if (el.isJumpObject) jumpHits++;
             if (el.kind === 'text') {
-              const t = el.paragraphs.map((p) => p.runs.map((r) => r.text).join('')).join('\n').trim();
+              const rawT = el.paragraphs.map((p) => p.runs.map((r) => r.text || '').join('')).join('\n').trim();
+              const t = typeof normalizeBibleRefSpacing === 'function' ? normalizeBibleRefSpacing(rawT) : rawT;
               charCount += t.length;
+              if (typeof extractHymnHeader === 'function' && extractHymnHeader(t)) hymnHeaderHits++;
+              if (bookRefRe.test(t) || /\d{1,3}\s*장\s*\d{1,3}\s*절/.test(t)) hasBibleRef = true;
+              if (/(?:^|\s)[1-9]\s*절|후렴|코러스|chorus|브릿지|브리지|bridge|전주|간주|엔딩/i.test(t)) explicitWorshipHits++;
+              if (/^[1-9]\d?\.\s*[가-힣A-Za-z][^\n]{4,}/.test(t)) sermonHeadingHits++;
               if (detectSectionFromText(t)) verseHits++;
             }
           });
+          if (hasBibleRef) bibleRefSlideHits++;
           if (charCount > 140) longTextSlides++;
         });
-        if (jumpHits >= 2 || verseHits >= 2) return 'worship';
+        if (sheetMusicHits === 0 && jumpHits === 0 && hymnHeaderHits === 0 && explicitWorshipHits === 0) {
+          if (bibleRefSlideHits >= 3 || (sermonHeadingHits >= 1 && bibleRefSlideHits >= 1) || sermonHeadingHits >= 2) {
+            return 'sermon';
+          }
+        }
+        if (jumpHits >= 2 || explicitWorshipHits >= 2 || verseHits >= 2) return 'worship';
         if (longTextSlides > 0 && slides.length > 0 && longTextSlides / slides.length >= 0.35) return 'sermon';
         return 'worship';
       }
@@ -2410,12 +2444,12 @@
         if (videos.length === 0) return null;
         const name = videos[0];
         const isUnsupported = /\.(wmv|avi)$/i.test(name);
-        // v0.9.10 canonical rule (정본_언약.pro): keep ALL video backgrounds at volume=1.0 (do not auto-mute)
+        // v0.9.13 canonical rule (정본_언약.pro): keep ALL video backgrounds at volume=1.0 (do not auto-mute)
         return { fileName: name.split('/').pop(), isUnsupported, volume: 1.0, playbackBehavior: 3 };
       }
 
 
-      // v0.9.10: Title/cover cues -> image mode (no rebuilt title text boxes or misaligned decorative lines).
+      // v0.9.13: Title/cover cues -> image mode (no rebuilt title text boxes or misaligned decorative lines).
       // Exceptions (variable text overlays ONLY):
       //   - "주일예배 타이틀": keep ONLY the date text box editable.
       //   - "성경봉독 타이틀": keep ONLY the weekly scripture reference text box editable.
@@ -2575,8 +2609,8 @@
         }
         return fileName;
       }
-      // v0.9.10: Fallback OCR title extraction for generic titles ("찬양 2" -> "왕이 나셨다", "특송" -> "언약")
-      // v0.9.10: Strip orphan leading digit/music-symbol OCR noise before hymn numbers (e.g. "5 64장" -> "64장")
+      // v0.9.13: Fallback OCR title extraction for generic titles ("찬양 2" -> "왕이 나셨다", "특송" -> "언약")
+      // v0.9.13: Strip orphan leading digit/music-symbol OCR noise before hymn numbers (e.g. "5 64장" -> "64장")
       function cleanHymnTitle(raw) {
         let s = String(raw || '').normalize('NFC').trim();
         if (!s) return '';
@@ -2800,7 +2834,7 @@
         else pres._titleFallbackReason = 'no_matching_candidate';
 
         try {
-          console.log(`[v0.9.10 제목 진단] ${pres.title || '(제목 없음)'}: ${pres._titleFallbackReason}`, { foundAnyImage, foundAnyCache, totalRawLines, totalNonEmptyLines, totalFilteredBoilerplate });
+          console.log(`[v0.9.13 제목 진단] ${pres.title || '(제목 없음)'}: ${pres._titleFallbackReason}`, { foundAnyImage, foundAnyCache, totalRawLines, totalNonEmptyLines, totalFilteredBoilerplate });
         } catch (_) {}
         return '';
       }
@@ -2972,7 +3006,7 @@
         return score;
       }
 
-      function inferSongTitle(slide, ocrLines) {
+      function inferSongTitleFromOcr(slide, ocrLines) {
         // 1. Score all editable non-jump text candidates (font size, bold, visual position)
         const cands = [];
         const hEmu = state.pptHeightEmu || 6858000;
@@ -3065,17 +3099,40 @@
 
       function segmentSlidesIntoPresentations(slides, fileName) {
         if (!slides || slides.length === 0) return [];
-        if (!state.autoSplit) {
-          const singleMode = state.conversionMode === 'auto' ? detectPresentationMode(slides, fileName) : state.conversionMode;
+        function isStandaloneSermonDeck(allSlides, fName) {
+          if (state.conversionMode === 'sermon') return true;
+          if (state.conversionMode === 'worship') return false;
+          if (detectPresentationMode(allSlides, fName) !== 'sermon') return false;
+          if (allSlides.some((sl) => hasSheetMusicImage(sl))) return false;
+          let hymnHits = 0;
+          let nonSermonDividers = 0;
+          for (const sl of allSlides) {
+            const txt = getSlidePlainText(sl, false);
+            if (extractHymnHeader(txt)) hymnHits++;
+            const dv = classifyServiceDivider(sl);
+            if (dv && dv.category !== 'sermon' && dv.category !== 'scripture') nonSermonDividers++;
+          }
+          return hymnHits === 0 && nonSermonDividers === 0;
+        }
+        if (!state.autoSplit || isStandaloneSermonDeck(slides, fileName)) {
+          const singleMode = isStandaloneSermonDeck(slides, fileName)
+            ? 'sermon'
+            : (state.conversionMode === 'auto' ? detectPresentationMode(slides, fileName) : state.conversionMode);
           const cat = singleMode === 'sermon' ? 'sermon' : 'worship';
           return [{
             id: 'pres_0',
             category: cat,
-            title: stripDatePrefix((state.songTitle || fileName || 'Presentation').replace(/\.pptx$/i, '')),
+            title: singleMode === 'sermon' ? resolveSermonPresentationTitle(slides, fileName) : stripDatePrefix((state.songTitle || fileName || 'Presentation').replace(/\.pptx$/i, '')),
             slides: slides.slice(),
-            hasSheetMusic: slides.some((sl) => hasSheetMusicImage(sl))
+            hasSheetMusic: slides.some((sl) => hasSheetMusicImage(sl)),
+            startSlide: slides[0].index,
+            endSlide: slides[slides.length - 1].index,
+            cues: [],
+            removedJumpCount: 0
           }];
         }
+
+
 
         const groups = [];
         let current = null;
@@ -3578,12 +3635,12 @@
 
           const allSlideText = activeElements
             .filter((e) => e.kind === 'text')
-            .map((e) => e.paragraphs.map((p) => p.runs.map((r) => r.text).join('')).join('\n'))
+            .map((e) => e.paragraphs.map((p) => normalizeCrossRunBibleRefSpacing(p.runs).map((r) => r.text || '').join('')).join('\n'))
             .join('\n');
 
           const detected = !isWorship ? null : detectSectionFromText(allSlideText);
           if (detected) lastSection = detected;
-          // v0.9.10: Full separated title-cue parity with macOS v0.9.10 (canonical 179 cues: 02=18, 13=11, 15=4 + all hymns):
+          // v0.9.13: Full separated title-cue parity with macOS v0.9.13 (canonical 179 cues: 02=18, 13=11, 15=4 + all hymns):
           // if worship slide 0 already has an OCR lyric subtitle layer, never collapse it into '제목';
           // let cues.unshift() emit a separate title-only cue 1 while keeping verse-1 lyrics as cue 2.
           const hasSubtitleOnFirstSlide = sIdx === 0 && pres.category === 'worship'
@@ -3591,6 +3648,9 @@
           const sectionLabel = !isWorship
             ? `슬라이드 ${slide.index}`
             : (sIdx === 0 && !detected && !hasSubtitleOnFirstSlide && allSlideText.trim().length <= 45 ? '제목' : (detected || lastSection || `슬라이드 ${slide.index}`));
+          const cueLabel = !isWorship
+            ? buildSermonCueLabel(slide, sIdx + 1, allSlideText)
+            : `${presTitle} - ${sectionLabel}`;
 
           let targetIdx = -1;
           let targetChunks = null;
@@ -3667,7 +3727,7 @@
 
           if (targetIdx === -1 || !targetChunks || targetChunks.length <= 1) {
             cues.push({
-              label: `${presTitle} - ${sectionLabel}`,
+              label: cueLabel,
               section: sectionLabel,
               sourceSlideIndex: slide.index,
               videoInfo: detectSlideVideoInfo(slide),
@@ -3710,7 +3770,7 @@
           });
         }
 
-        // v0.9.10 P0: Canonical 4-stage cue flow for worship/choir songs
+        // v0.9.13 P0: Canonical 4-stage cue flow for worship/choir songs
         // [00] 외부 표지 큐 (3분할 하단 바 y=922.4) -> [01] 곡 제목 큐 (110pt/60pt) -> [02..N-1] 가사 큐 (제목 01..NN) -> [N] 빈 송출 클리어 큐
         const isWorshipOrChoir = (pres.category === 'worship' || pres.category === 'choir') && !/타이틀/.test(presTitle) && pres.category !== 'order';
         if (state.autoCoverCue && isWorshipOrChoir && cues.length > 0) {
@@ -3886,7 +3946,7 @@
         // Core fix 4: move any text element completely occluded by an opaque full-bleed image in front of it
         const zFixedCount = fixOpaqueFullBleedOcclusion(cues);
         pres._zOrderFixedCount = zFixedCount;
-        // Core fix 5 (v0.9.10): auto-fit BEFORE emitting badge; if still > 1.15 on >3-line text, split cue
+        // Core fix 5 (v0.9.13): auto-fit BEFORE emitting badge; if still > 1.15 on >3-line text, split cue
         // while keeping 3-line stanzas intact as a single cue. Badge is strictly a last resort.
         for (let ci = 0; ci < cues.length; ci++) {
           const c = cues[ci];
@@ -3943,7 +4003,7 @@
         s = s.replace(/(?:[가-힣]\s+){2,}[가-힣]/g, (m) => m.replace(/\s+/g, ''));
         // Common OCR typos & hymn phrase spacing observed on worship sheet music
         s = s.replace(/엄-?드려/g, '엎드려');
-        // v0.9.10: Fix duplicate syllable phrase & broken parenthesis OCR artifacts (e.g. 64장 기뻐하며 경배하세)
+        // v0.9.13: Fix duplicate syllable phrase & broken parenthesis OCR artifacts (e.g. 64장 기뻐하며 경배하세)
         s = s.replace(/기뻐하며\s*경배\s+경배하/g, '기뻐하며 경배하');
         s = s.replace(/의\s*주\s*하\s*\(\s*나님/g, '의 주 하나님');
         s = s.replace(/하\s*\(\s*나님/g, '하나님');
@@ -4108,51 +4168,201 @@
         return String(digits || '').split('').map((ch) => UNICODE_SUP_DIGITS[ch] || ch).join('');
       }
 
+      const BIBLE_BOOKS_ALT = '창세기|출애굽기|레위기|민수기|신명기|여호수아|사사기|룻기|사무엘상|사무엘하|열왕기상|열왕기하|역대상|역대하|에스라|느헤미야|에스더|욥기|시편|잠언|전도서|아가|이사야|예레미야|예레미야애가|에스겔|다니엘|호세아|요엘|아모스|오바댜|요나|미가|나훔|하박국|스바냐|학개|스가랴|말라기|마태복음|마가복음|누가복음|요한복음|사도행전|로마서|고린도전서|고린도후서|갈라디아서|에베소서|빌립보서|골로새서|데살로니가전서|데살로니가후서|디모데전서|디모데후서|디도서|빌레몬서|히브리서|야고보서|베드로전서|베드로후서|요한일서|요한이서|요한삼서|유다서|요한계시록|창|출|레|민|신|수|삿|룻|삼상|삼하|왕상|왕하|대상|대하|스|느|에|욥|시|잠|전|아|사|렘|애|겔|단|호|욜|암|옵|욘|미|나|합|습|학|슥|말|마|막|눅|요|행|롬|고전|고후|갈|엡|빌|골|살전|살후|딤전|딤후|딛|몬|히|약|벧전|벧후|요일|요이|요삼|유|계|Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation';
+      const BIBLE_BOOK_CHAP_NO_SPACE_RE = new RegExp(`(${BIBLE_BOOKS_ALT})(\\d{1,3}\\s*(?::\\s*\\d{1,3}(?:\\s*[-~–—]\\s*\\d{1,3})?|장(?:\\s*\\d{1,3}\\s*절)?|편))`, 'gi');
+      const VERSE_COUNTER_UNITS_RE = /^(?:년|월|일|장|편|절|명|개|번|가지|배|세|살|원|시|분|초|회|차|호|층|권|쪽|페이지|주|달|해|위|등|점|억|만|천|백|번째|달러|시간|미터|킬로|그램|%|퍼센트|km|cm|mm|kg|g|m|L|ml)/i;
+
+      function normalizeBibleRefSpacing(text) {
+        if (!text) return '';
+        let out = String(text);
+        // 1) "요한일서4:10" -> "요한일서 4:10"
+        out = out.replace(BIBLE_BOOK_CHAP_NO_SPACE_RE, '$1 $2');
+        // 2) "3:36아들을" -> "3:36 아들을"
+        out = out.replace(/(\d{1,3}:\d{1,3}(?:\s*[-~–—]\s*\d{1,3})?)(?=[가-힣A-Za-z“"'‘’(\[])/g, '$1 ');
+        // Collapse double spaces without touching leading/trailing intentional spaces inside inline runs
+        out = out.replace(/ {2,}/g, ' ');
+        return out;
+      }
+
+      function extractFirstBibleRef(text) {
+        const norm = normalizeBibleRefSpacing(String(text || '').replace(/[\r\n\t\u00A0]+/g, ' ').trim());
+        if (!norm) return '';
+        const re = new RegExp(`(${BIBLE_BOOKS_ALT})\\s*\\d{1,3}\\s*(?::\\s*\\d{1,3}(?:\\s*[-~–—]\\s*\\d{1,3})?|장(?:\\s*\\d{1,3}(?:\\s*[-~–—]\\s*\\d{1,3})?\\s*절)?|편(?:\\s*\\d{1,3}(?:\\s*[-~–—]\\s*\\d{1,3})?\\s*절)?)`, 'i');
+        const m = norm.match(re);
+        return m ? m[0].replace(/\s+/g, ' ').trim() : '';
+      }
+
+      function buildSermonCueLabel(slide, slideSeqNum, allSlideText) {
+        const num = String(slideSeqNum || (slide && slide.index) || 1).padStart(2, '0');
+        const raw = normalizeBibleRefSpacing(String(allSlideText || '').replace(/\u00A0/g, ' '));
+        const lines = raw.split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => l.length > 0);
+        const firstLine = lines[0] || '';
+        const ref = extractFirstBibleRef(firstLine) || extractFirstBibleRef(raw);
+        let snippet = '';
+        if (firstLine && firstLine.length <= 28) {
+          snippet = firstLine;
+        } else if (ref) {
+          snippet = ref;
+        } else if (firstLine) {
+          snippet = firstLine.slice(0, 26).trim() + '…';
+        } else {
+          snippet = `슬라이드 ${(slide && slide.index) || slideSeqNum}`;
+        }
+        return `${num} ${snippet}`;
+      }
+
+      function findVerseNumberSpans(text) {
+        const norm = String(text || '').replace(/[\u00A0\t]/g, ' ');
+        const spans = [];
+        // Leading verse number: e.g. "3그의 ...", "6 그는 근본..."
+        // Mid-paragraph verse number: preceded by whitespace (not ":", "-", "~", "/", digit)
+        const re = /(^|[\s])(\d{1,3})(\s*)([가-힣A-Za-z“"'‘’(\[])/g;
+        let m;
+        while ((m = re.exec(norm)) !== null) {
+          const prefix = m[1];
+          const digits = m[2];
+          const ws = m[3];
+          const nextChar = m[4];
+          const digitStart = m.index + prefix.length;
+          const digitEnd = digitStart + digits.length;
+          const afterStart = digitEnd;
+          const rest = norm.slice(digitEnd + ws.length);
+          // Guard: reject chapter:verse or ranges/decimals/dates/percents
+          if (digitStart > 0 && /[:/\-~–—.\d]/.test(norm[digitStart - 1])) continue;
+          if (afterStart < norm.length && /[:/\-~–—.%]/.test(norm[afterStart])) continue;
+          // Guard: reject counter/date units immediately following digits (e.g. "2026년", "3명", "100%", "2장")
+          if (!ws && VERSE_COUNTER_UNITS_RE.test(rest)) continue;
+          if (ws && /^(?:년|월|일|%|퍼센트|km|cm|mm|kg|g|m|L|ml)\b/i.test(rest)) continue;
+          // For standalone leading verse at index 0, require some actual verse text (>= 2 chars)
+          if (digitStart === 0 && rest.length < 2) continue;
+          // For mid-paragraph verse numbers without preceding punctuation/Hangul sentence word, be conservative
+          if (digitStart > 0) {
+            const beforeTrim = norm.slice(0, digitStart).trimEnd();
+            if (!beforeTrim) {
+              // treated as leading
+            } else {
+              const lastCh = beforeTrim[beforeTrim.length - 1];
+              // Allow after sentence punctuation OR Korean ending character (e.g. "…다. 6 ", "…라 15 ", "…고 8 ")
+              if (!/[.!?'"”’다라니고며요나서하]\s*$/.test(lastCh) && !ws) continue;
+              // Guard against normal inline numbers like "제 2 회", "약 10 개", "한 3 명"
+              if (/^[가-힣]{1,2}(?:장|편|절|명|개|번|가지|배|세|살|원|시|분|초|회|차|호|층|권|쪽|주|달|해|위|등|점|억|만|천|백)(?:[\s.,!?]|$)/.test(rest)) continue;
+              // Guard against numbers inside English phrases like "Psalm 23 is" unless followed by real body after punctuation
+              if (!/[.!?다라니고며요나서하]/.test(lastCh) && /^\s*(?:of|in|to|is|are|and|or|for)\b/i.test(rest)) continue;
+            }
+          }
+          // Skip Bible book + chapter without colon like "빌립보서 2 장" already handled, or "빌립보서 2 6"
+          const prevWordMatch = norm.slice(0, digitStart).match(/([가-힣A-Za-z]+)\s*$/);
+          if (prevWordMatch && new RegExp(`^(?:${BIBLE_BOOKS_ALT})$`, 'i').test(prevWordMatch[1])) continue;
+          // Also skip single-space after digit when it's clearly a list/chapter context like "제 2"
+          if (prevWordMatch && /^(?:제|장|편|절|페이지|p|pp)$/i.test(prevWordMatch[1])) continue;
+          spans.push({ digitStart, digitEnd, wsEnd: digitEnd + ws.length, digits });
+          // Avoid overlapping re-match on nextChar
+          re.lastIndex = digitEnd + ws.length;
+        }
+        return spans;
+      }
+
       function markLeadingVerseSuperscript(runs) {
         if (!runs || runs.length === 0) return runs;
-        // Build flat list of non-break text runs with full trimmed start check
-        const out = runs.map((r) => ({ ...r }));
+        const out = normalizeCrossRunBibleRefSpacing(runs).map((r) => ({ ...r }));
         const combined = out.map((r) => (r.isBreak ? ' ' : (r.text || ''))).join('');
-        const norm = combined.replace(/[\u00A0\t]/g, ' ');
-        // Match leading verse number (1-3 digits) followed by whitespace and real verse text (>=6 chars)
-        const m = norm.match(/^(\s*)(\d{1,3})(\s+)([가-힣A-Za-z“"'‘’(\[].{5,})/);
-        if (!m) return out;
-        // Walk runs and mark ONLY the exact digit slice as superscript (handles split runs, NBSP, tabs!)
-        let cursor = 0;
-        const digitStart = m[1].length;
-        const digitEnd = digitStart + m[2].length;
-        const finalRuns = [];
-        for (const r of out) {
-          if (r.isBreak || !r.text) {
-            finalRuns.push(r);
-            if (r.isBreak) cursor += 1;
-            continue;
-          }
-          const rStart = cursor;
-          const rEnd = cursor + r.text.length;
-          cursor = rEnd;
-          if (rEnd <= digitStart || rStart >= digitEnd) {
-            finalRuns.push(r);
-            continue;
-          }
-          const cutA = Math.max(0, digitStart - rStart);
-          const cutB = Math.min(r.text.length, digitEnd - rStart);
-          if (cutA > 0) finalRuns.push({ ...r, text: r.text.slice(0, cutA), superscript: false });
-          finalRuns.push({ ...r, text: toUnicodeSuperscript(r.text.slice(cutA, cutB)), superscript: true });
-          if (cutB < r.text.length) {
-            const after = r.text.slice(cutB).replace(/^[\u00A0\s]+/, '');
-            finalRuns.push({ ...r, text: after ? ' ' + after : ' ', superscript: false });
-          } else {
-            finalRuns.push({ ...r, text: ' ', superscript: false });
-          }
+        const norm = normalizeBibleRefSpacing(combined.replace(/[\u00A0\t]/g, ' '));
+        const spans = findVerseNumberSpans(norm);
+        if (spans.length === 0) {
+          // Still return ref-space-normalized runs!
+          return out.map((r) => (r.isBreak || !r.text) ? r : { ...r, text: normalizeBibleRefSpacing(r.text) });
         }
-        return finalRuns;
+        // Check if text was modified by ref spacing; if same length we can slice across styled runs precisely
+        if (combined.replace(/[\u00A0\t]/g, ' ').length === norm.length) {
+          const finalRuns = [];
+          let spanIdx = 0;
+          let cursor = 0;
+          for (const r of out) {
+            if (r.isBreak || !r.text) {
+              finalRuns.push(r);
+              if (r.isBreak) cursor += 1;
+              continue;
+            }
+            const rawText = r.text.replace(/[\u00A0\t]/g, ' ');
+            const rStart = cursor;
+            const rEnd = cursor + rawText.length;
+            cursor = rEnd;
+            let localPos = 0;
+            while (spanIdx < spans.length) {
+              const sp = spans[spanIdx];
+              if (sp.wsEnd <= rStart) { spanIdx++; continue; }
+              if (sp.digitStart >= rEnd) break;
+              const ds = Math.max(0, sp.digitStart - rStart);
+              const de = Math.min(rawText.length, sp.digitEnd - rStart);
+              const we = Math.min(rawText.length, sp.wsEnd - rStart);
+              if (ds > localPos) finalRuns.push({ ...r, text: rawText.slice(localPos, ds), superscript: false });
+              if (de > ds) {
+                finalRuns.push({ ...r, text: toUnicodeSuperscript(rawText.slice(ds, de)), superscript: true });
+              }
+              if (sp.digitEnd <= rEnd && sp.digitEnd >= rStart) {
+                // Guarantee EXACTLY 1 trailing space after superscript verse number
+                finalRuns.push({ ...r, text: ' ', superscript: false });
+              }
+              localPos = Math.max(localPos, we);
+              if (sp.wsEnd <= rEnd) spanIdx++;
+              else break;
+            }
+            if (localPos < rawText.length) {
+              finalRuns.push({ ...r, text: rawText.slice(localPos), superscript: false });
+            }
+          }
+          // Merge adjacent duplicate space or strip space before trailing end
+          return finalRuns.filter((r) => r.isBreak || (r.text && r.text.length > 0));
+        }
+        // Fallback when normalizeBibleRefSpacing inserted spaces: rebuild cleanly preserving base style
+        const sample = out.find((r) => !r.isBreak && r.text) || { text: '' };
+        const rebuilt = [];
+        let pos = 0;
+        for (const sp of spans) {
+          if (sp.digitStart > pos) rebuilt.push({ ...sample, text: norm.slice(pos, sp.digitStart), superscript: false });
+          rebuilt.push({ ...sample, text: toUnicodeSuperscript(sp.digits), superscript: true });
+          rebuilt.push({ ...sample, text: ' ', superscript: false });
+          pos = sp.wsEnd;
+        }
+        if (pos < norm.length) rebuilt.push({ ...sample, text: norm.slice(pos), superscript: false });
+        return rebuilt.filter((r) => r.text && r.text.length > 0);
+      }
+
+      const BIBLE_BOOK_END_RE = new RegExp(`(?:^|[^가-힣A-Za-z])(${BIBLE_BOOKS_ALT})$`, 'i');
+      function normalizeCrossRunBibleRefSpacing(runs) {
+        if (!Array.isArray(runs) || runs.length < 2) return runs || [];
+        const out = runs.map((r) => ({ ...r }));
+        let prevIdx = -1;
+        for (let i = 0; i < out.length; i++) {
+          const cur = out[i];
+          if (cur.isBreak || !cur.text) {
+            if (cur.isBreak) prevIdx = -1;
+            continue;
+          }
+          if (prevIdx >= 0) {
+            const prev = out[prevIdx];
+            const pt = prev.text || '';
+            const ct = cur.text || '';
+            if (pt && ct && !/\s$/.test(pt) && !/^\s/.test(ct)) {
+              const bookEnds = BIBLE_BOOK_END_RE.test(pt);
+              const startsChapVerse = /^\d{1,3}\s*:\s*\d{1,3}/.test(ct);
+              const endsChapVerse = /\d{1,3}:\d{1,3}(?:\s*[-~–—]\s*\d{1,3})?$/.test(pt);
+              const startsBody = /^[가-힣A-Za-z“"'‘’(\[]/.test(ct);
+              if ((bookEnds && startsChapVerse) || (endsChapVerse && startsBody)) {
+                prev.text = pt + ' ';
+              }
+            }
+          }
+          prevIdx = i;
+        }
+        return out;
       }
 
       function normalizeRunsInline(runs) {
         const out = [];
         let prevEndedSpace = true;
-        for (const r of (runs || [])) {
+        const crossFixed = normalizeCrossRunBibleRefSpacing(runs || []);
+        for (const r of crossFixed) {
           if (r.isBreak) {
             if (out.length > 0 && !prevEndedSpace) {
               const prev = out[out.length - 1];
@@ -4162,6 +4372,7 @@
             continue;
           }
           let txt = (r.text || '').replace(/[\r\n\v\u000B\u00A0\t]+/g, ' ');
+          txt = normalizeBibleRefSpacing(txt);
           txt = txt.replace(/ {2,}/g, ' ');
           if (!txt) continue;
           if (prevEndedSpace) {
@@ -4197,7 +4408,7 @@
       }
 
       function startsWithNewVerseNumber(trimmed) {
-        return /^\d{1,3}\s+[가-힣A-Za-z“"'‘’(\[]/.test(trimmed);
+        return findVerseNumberSpans(trimmed).some((sp) => sp.digitStart === 0);
       }
 
       function getHangingIndentInfo(paragraph, effAlign) {
@@ -5351,7 +5562,10 @@
         state.presentations = segmentSlidesIntoPresentations(parsed.slides, parsed.fileName);
         state.activePresIdx = 0;
         if (state.presentations.length === 1) {
-          state.songTitle = stripDatePrefix(inferSongTitle(parsed.slides, parsed.fileName));
+          const isSermonSingle = state.presentations[0].category === 'sermon' || state.detectedMode === 'sermon';
+          state.songTitle = isSermonSingle
+            ? resolveSermonPresentationTitle(parsed.slides, parsed.fileName)
+            : stripDatePrefix(inferSongTitle(parsed.slides, parsed.fileName));
           state.presentations[0].title = sanitizeFileName(state.songTitle);
         } else {
           state.songTitle = state.presentations[0].title;
@@ -5711,13 +5925,13 @@
 
   <script>
     // =========================================================================
-    // PPT2Pro v0.9.10 Internationalization (EN / KO)
+    // PPT2Pro v0.9.13 Internationalization (EN / KO)
     // Priority: 1) ?lang=en|ko query  2) localStorage('ppt2pro_lang')  3) navigator.language(s) (ko* -> ko, else en)
     // Note: Actual PPTX / scripture / hymn lyric content inside slides is NEVER translated.
     // =========================================================================
     const I18N = {
       en: {
-        docTitle: 'PPT2Pro Web Preview v0.9.10 — PPTX → ProPresenter',
+        docTitle: 'PPT2Pro Web Preview v0.9.13 — PPTX → ProPresenter',
         ocrNoticeText: "OCR Notice: With today's technology, OCR cannot yet recognize every character perfectly. Lyrics recognized from sheet music images may contain misread characters and broken spacing, so please check every line against the original and correct the text yourself before using it. For songs with official lyrics (e.g., hymnals), pasting the lyrics into the 'Paste original lyrics' box and using auto-distribution is more reliable than OCR alone.",
         previewOnlyTitle: 'Preview Only — Save & Install Require Desktop App',
         previewOnlyBody: 'File export (.probundle / .pro / .zip) and ProPresenter library installation are disabled on the web. Download PPT2Pro for macOS or Windows to save and install.',
@@ -5787,7 +6001,7 @@
         guideStep3: '3. Verify media links, font sizes, and slide transitions before service.'
       },
       ko: {
-        docTitle: 'PPT2Pro 웹 미리보기 v0.9.10 — PPTX → ProPresenter',
+        docTitle: 'PPT2Pro 웹 미리보기 v0.9.13 — PPTX → ProPresenter',
         ocrNoticeText: "OCR 안내: 현재 기술로는 OCR이 모든 글자를 완벽하게 인식하지는 못합니다. 악보 이미지에서 인식한 가사에는 잘못 읽힌 글자와 틀어진 띄어쓰기가 섞여 나오므로, 사용 전에 반드시 원본과 한 줄씩 대조하고 틀린 부분은 직접 수정해 주세요. 찬송가처럼 정본 가사가 있는 곡은 OCR보다 '원문 가사 붙여넣기' 후 자동 분배가 더 정확합니다.",
         previewOnlyTitle: '미리보기 전용 — 저장·설치는 데스크톱 앱 전용',
         previewOnlyBody: '웹 버전에서는 .probundle / .pro / .zip 파일 저장과 ProPresenter 설치 기능을 제공하지 않습니다. 실제 저장 및 설치는 PPT2Pro macOS / Windows 앱을 이용해 주세요.',
