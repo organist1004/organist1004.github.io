@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+  var q=new URLSearchParams(location.search).get('lang');
+  if(q==='en'){localStorage.setItem('sulhee-lang','en');location.replace('index.html');return;}
+  if(q==='ko'){localStorage.setItem('sulhee-lang','ko');return;}
+}catch(e){}})();
+</script>
+<title>CheatKey (치트키) — 클릭 실행까지 되는 macOS 단축키 시트</title>
+<meta name="description" content="단종된 CheatSheet, 클릭 실행까지 더해 CheatKey로 돌아왔습니다.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/ppt2pro-icon.svg">
+</head>
+<body>
+<header class="sub-hero">
+  <span class="hero-badge">macOS 14+ · 무료 도네이션웨어 · 소스 비공개</span>
+  <h1>CheatKey (치트키)</h1>
+  <p>단종된 CheatSheet, 클릭 실행까지 더해 CheatKey로 돌아왔습니다.</p>
+  <div class="hero-actions">
+    <a class="btn-hero" href="https://github.com/organist1004/sulhee-cheatkey/releases/latest">CheatKey 다운로드 (v1.0.4)</a>
+    <a class="btn-hero secondary" href="https://github.com/organist1004/sulhee-cheatkey/releases/tag/v1.0.0">첫 공개 릴리스 (v1.0.0)</a>
+  </div>
+</header>
+<nav class="topbar narrow">
+  <div class="back"><a href="../index-ko.html">← 설희 시리즈 전체 보기</a></div>
+  <div class="lang"><a href="index.html" onclick="try{localStorage.setItem('sulhee-lang','en')}catch(e){}">English</a> | <strong>한국어</strong></div>
+</nav>
+<main class="narrow">
+  <section class="card">
+    <h2>CheatKey 소개</h2>
+    <p>Command 키를 길게 누르면 지금 쓰는 앱의 메뉴 단축키를 전부 보여 주던 CheatSheet가 단종됐고, 최근 macOS에서는 동작하지 않아요. CheatKey가 그 빈자리를 잇고, 원조에 없던 것 — <strong>시트에서 항목을 클릭하면 그 명령이 바로 실행되는 기능</strong> — 을 더했어요.</p>
+    <p>수정자 키 하나를 길게 누르면 앞 앱의 메뉴 단축키 시트가 뜨고, 키를 떼면 사라집니다. 트리거 키 변경, 영어·한국어 지원, 최신 macOS 대응.</p>
+  </section>
+
+  <section class="card">
+    <h2>핵심 특징</h2>
+    <ul class="features">
+      <li><strong>길게 눌러 보기</strong> — Command(또는 Control·Option 중 선택)를 0.5초 누르면 시트 표시, 떼면 닫힘.</li>
+      <li><strong>클릭 실행</strong> — 시트의 항목을 클릭하면 앞 앱에서 해당 메뉴 명령이 바로 실행됩니다.</li>
+      <li><strong>트리거 키 선택</strong> — Command·Option·Control 중 선택하고, 홀드 시간을 0.3~1.5초로 조절할 수 있습니다.</li>
+      <li><strong>영어 / 한국어 UI</strong> — 시스템 언어를 따르고, 설정에서 직접 바꿀 수도 있습니다.</li>
+      <li><strong>로그인 시 자동 실행</strong> — 선택 사항이며 기본값은 꺼짐입니다.</li>
+      <li><strong>데이터 수집 없음</strong> — 계정·분석·네트워크 전송이 전혀 없습니다. 메뉴 읽기는 맥 안에서 접근성 API로만 이뤄집니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>스크린샷</h2>
+    <div class="shots-grid cols-3">
+      <figure class="shot-item desktop">
+        <img src="images/safari.png" alt="Safari 화면 위 CheatKey 단축키 시트 (블러 처리)" loading="lazy">
+        <figcaption>Safari 단축키 시트</figcaption>
+      </figure>
+      <figure class="shot-item desktop">
+        <img src="images/finder.png" alt="Finder 화면 위 CheatKey 단축키 시트 (블러 처리)" loading="lazy">
+        <figcaption>Finder 단축키 시트</figcaption>
+      </figure>
+      <figure class="shot-item desktop">
+        <img src="images/hover.png" alt="CheatKey 항목 마우스 오버 및 클릭 실행 화면 (블러 처리)" loading="lazy">
+        <figcaption>마우스 오버 · 클릭 실행</figcaption>
+      </figure>
+    </div>
+    <p class="note" style="margin-top:12px;">한국어 macOS 메뉴 기준으로 촬영된 블러 처리 이미지입니다. CheatKey는 각 앱의 메뉴 언어를 그대로 표시하며 영어·한국어 UI를 모두 지원합니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>소개 영상</h2>
+    <div class="video-placeholder">
+      <div class="play-icon" aria-hidden="true">▶</div>
+      <p>영상 준비 중</p>
+      <span>실제 사용 화면 영상이 곧 올라올 예정입니다.</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>설치 · 요구 사항 · 유의 사항</h2>
+    <div class="meta-grid">
+      <div class="meta-box">
+        <h3>요구 사항</h3>
+        <ul class="plain">
+          <li>macOS 14(Sonoma) 이상</li>
+          <li>Apple Silicon · Intel 지원</li>
+          <li>앞 앱 메뉴를 읽기 위한 접근성 권한</li>
+        </ul>
+      </div>
+      <div class="meta-box">
+        <h3>도네이션웨어 및 개인정보</h3>
+        <ul class="plain">
+          <li>무료 도네이션웨어 · 소스 코드는 공개하지 않습니다</li>
+          <li>Apple Developer ID 서명 및 Apple 공증 완료 (더블 클릭으로 경고 없이 실행)</li>
+          <li>서버·추적·외부 코드 없음</li>
+          <li><a href="https://organist.kr/privacy-cheatkey-ko.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin:20px 0 8px;color:var(--primary-dark);font-size:17px;">설치 방법</h3>
+    <ol class="steps">
+      <li><a href="https://github.com/organist1004/sulhee-cheatkey/releases/latest">최신 릴리스</a>에서 <code>CheatKey-1.0.4.zip</code>을 받아 압축을 풉니다.</li>
+      <li><code>CheatKey.app</code>을 응용 프로그램 폴더로 옮기고 실행합니다.</li>
+      <li><strong>시스템 설정 → 개인정보 보호 및 보안 → 접근성</strong>에서 CheatKey를 켜 주세요. 허용 즉시 재시작 없이 동작합니다.</li>
+    </ol>
+    <p class="note" style="margin-top:12px;">CheatKey는 무료로 쓸 수 있습니다. 도움이 됐다면 <a href="https://www.paypal.com/qrcodes/p2pqrc/Z59MRCA9BJQVC">PayPal</a> 후원으로 개발을 응원해 주세요.</p>
+  </section>
+
+  <section class="card">
+    <h2>다른 설희 시리즈 앱</h2>
+    <div class="cross-links">
+      <a class="cross-card" href="../malgeul/index-ko.html"><strong>말글 (Malgeul)</strong><span>내 맥에서 전사하는 안드로이드 음성 받아쓰기</span></a>
+      <a class="cross-card" href="../foldersync/index-ko.html"><strong>설희 폴더싱크 (FolderSync)</strong><span>안드로이드 ↔ Google Drive 양방향 폴더 동기화</span></a>
+      <a class="cross-card" href="../ppt2pro/index-ko.html"><strong>PPT2Pro</strong><span>예배용 PPTX → ProPresenter 변환기</span></a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 설희 시리즈 · organist.kr · <a href="../index-ko.html">설희 시리즈</a></footer>
+</body>
+</html>

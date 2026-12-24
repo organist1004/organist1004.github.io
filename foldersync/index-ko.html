@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+  var q=new URLSearchParams(location.search).get('lang');
+  if(q==='en'){localStorage.setItem('sulhee-lang','en');location.replace('index.html');return;}
+  if(q==='ko'){localStorage.setItem('sulhee-lang','ko');return;}
+}catch(e){}})();
+</script>
+<title>설희 폴더싱크 (FolderSync) — 안드로이드 · Google Drive 양방향 동기화</title>
+<meta name="description" content="안드로이드 폰 폴더와 본인 Google Drive 폴더를 양방향으로 동기화합니다. 체크섬 검증 후에만 원본을 정리하는 안전 설계.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/ppt2pro-icon.svg">
+</head>
+<body>
+<header class="sub-hero">
+  <span class="hero-badge">Android · 무료 · MIT 라이선스</span>
+  <h1>설희 폴더싱크 (FolderSync)</h1>
+  <p>안드로이드 폰 폴더와 본인 Google Drive 폴더를 양방향으로 동기화합니다. 원본은 체크섬 검증 후에만 삭제됩니다.</p>
+  <div class="hero-actions">
+    <a class="btn-hero" href="https://github.com/organist1004/foldersync/releases/latest">APK 다운로드 (v2.2.15)</a>
+    <a class="btn-hero secondary" href="https://github.com/organist1004/foldersync">GitHub · 설정 가이드</a>
+  </div>
+</header>
+<nav class="topbar narrow">
+  <div class="back"><a href="../index-ko.html">← 설희 시리즈 전체 보기</a></div>
+  <div class="lang"><a href="index.html" onclick="try{localStorage.setItem('sulhee-lang','en')}catch(e){}">English</a> | <strong>한국어</strong></div>
+</nav>
+<main class="narrow">
+  <section class="card">
+    <h2>폴더싱크 소개</h2>
+    <p>설희 폴더싱크는 휴대폰 폴더와 <strong>본인의 Google Drive</strong> 폴더를 직접 연결합니다. 컴퓨터에서 Drive 폴더에 파일을 넣으면 폰으로 도착하고, 폰의 스크린샷·다운로드는 알아서 Drive에 모입니다.</p>
+    <p>개발자 서버는 없습니다. 파일은 폰과 본인 Drive 사이에서만 오가며, 요청 권한은 <code>drive.file</code> 하나뿐이라 앱이 만들었거나 사용자가 고른 파일·폴더만 접근합니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>핵심 특징 및 안전 규칙</h2>
+    <ul class="features">
+      <li><strong>보내기 (폰 → Drive)</strong> — 고른 폴더(예: 스크린샷 폴더)를 감시해 새 파일을 약 1분 안에 Drive로 올립니다.</li>
+      <li><strong>받기 (Drive → 폰)</strong> — 15분 간격(안드로이드 주기 작업 최소 간격)으로 확인하거나 「지금 받기」로 즉시 내려받습니다.</li>
+      <li><strong>체크섬(MD5) 검증 후 삭제</strong> — 폰 원본은 업로드를 되읽어 체크섬으로 검증한 뒤에만 삭제됩니다.</li>
+      <li><strong>다중 기기 원본 보호</strong> — Drive 원본은 등록된 <em>모든</em> 기기가 다 받고 체크섬이 맞은 뒤에만 정리됩니다. 한 기기라도 아직 못 받았으면 유지됩니다.</li>
+      <li><strong>무한 루프 방지</strong> — 같은 폴더를 보내기와 받기에 동시에 지정할 수 없습니다.</li>
+      <li><strong>실패 보존 및 로그 기록</strong> — 실패하면 파일을 지우지 않고 로그에 남기며, 다음 패스에 다시 시도합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>스크린샷</h2>
+    <div class="shots-grid cols-3">
+      <figure class="shot-item">
+        <img src="images/send.png" alt="설희 폴더싱크 보내기 탭 화면" loading="lazy">
+        <figcaption>보내기 (폰 → Drive)</figcaption>
+      </figure>
+      <figure class="shot-item">
+        <img src="images/receive.jpg" alt="설희 폴더싱크 받기 탭 화면" loading="lazy">
+        <figcaption>받기 (Drive → 폰)</figcaption>
+      </figure>
+      <figure class="shot-item">
+        <img src="images/log.png" alt="설희 폴더싱크 로그 탭 화면" loading="lazy">
+        <figcaption>로그 · 동작 확인</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>소개 영상</h2>
+    <div class="video-placeholder">
+      <div class="play-icon" aria-hidden="true">▶</div>
+      <p>영상 준비 중</p>
+      <span>실제 사용 화면 영상이 곧 올라올 예정입니다.</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>설치 · 요구 사항 · 유의 사항</h2>
+    <div class="meta-grid">
+      <div class="meta-box">
+        <h3>필요 환경</h3>
+        <ul class="plain">
+          <li>안드로이드 8.0(API 26) 이상</li>
+          <li>본인 구글 계정 / Google Drive</li>
+          <li>권한: <code>drive.file</code>만 요청 (구글 계정 타사 앱 액세스에서 언제든 해제 가능)</li>
+        </ul>
+      </div>
+      <div class="meta-box">
+        <h3>라이선스 및 개인정보</h3>
+        <ul class="plain">
+          <li>무료 · 오픈소스 — <a href="https://github.com/organist1004/foldersync/blob/main/LICENSE">MIT 라이선스</a></li>
+          <li>개발자 서버 없음 — 개발자에게 전송되는 데이터 없음</li>
+          <li>최신 릴리스: <code>v2.2.15</code></li>
+          <li><a href="https://organist.kr/privacy-foldersync.html">개인정보처리방침 (영문)</a></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin:20px 0 8px;color:var(--primary-dark);font-size:17px;">설정 방법 (약 5분)</h3>
+    <ol class="steps">
+      <li><a href="https://github.com/organist1004/foldersync/releases/latest">GitHub Releases</a>에서 최신 APK를 받고 <a href="https://github.com/organist1004/foldersync/blob/main/docs/setup.md">세팅 가이드</a>를 확인하세요.</li>
+      <li>구글 계정을 한 번 연결합니다(<code>drive.file</code> 권한만 요청).</li>
+      <li>시스템 폴더 선택기로 보내기 쌍 및 받기 쌍을 지정합니다.</li>
+      <li>감시를 켭니다. 동기화가 늦으면 앱 내 버튼으로 배터리 설정을 “제한 없음”으로 바꿔 주세요.</li>
+    </ol>
+    <p class="note" style="margin-top:14px;">Play 스토어가 아닌 GitHub에서 직접 배포됩니다. APK 설치 시 출처 허용 안내나 Play 프로텍트 경고가 표시될 수 있으니 공식 Releases 파일인지 확인하세요.</p>
+    <p class="note" style="margin-top:8px;">문제 제보나 로그 전달: 텔레그램 <a href="https://t.me/sulhee_log_bot">@sulhee_log_bot</a>(가장 빠름: 로그 탭 → 로그 보내기) 또는 <a href="https://github.com/organist1004/foldersync/issues">GitHub Issues</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>다른 설희 시리즈 앱</h2>
+    <div class="cross-links">
+      <a class="cross-card" href="../malgeul/index-ko.html"><strong>말글 (Malgeul)</strong><span>내 맥에서 전사하는 안드로이드 음성 받아쓰기</span></a>
+      <a class="cross-card" href="../cheatkey/index-ko.html"><strong>CheatKey (치트키)</strong><span>키 하나로 보는 macOS 단축키 & 클릭 실행</span></a>
+      <a class="cross-card" href="../ppt2pro/index-ko.html"><strong>PPT2Pro</strong><span>예배용 PPTX → ProPresenter 변환기</span></a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 설희 시리즈 · organist.kr · <a href="../index-ko.html">설희 시리즈</a></footer>
+</body>
+</html>

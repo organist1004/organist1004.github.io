@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+  var q=new URLSearchParams(location.search).get('lang');
+  if(q==='ko'){localStorage.setItem('sulhee-lang','ko');location.replace('index-ko.html');return;}
+  if(q==='en'){localStorage.setItem('sulhee-lang','en');return;}
+  var pref=localStorage.getItem('sulhee-lang');
+  if(pref==='ko'){location.replace('index-ko.html');return;}
+  if(pref==='en'){return;}
+  var langs=navigator.languages||[navigator.language||'en'];
+  for(var i=0;i<langs.length;i++){if(/^ko/i.test(langs[i])){location.replace('index-ko.html');return;}}
+}catch(e){}})();
+</script>
+<title>Malgeul — Voice Dictation Transcribed on Your Own Mac</title>
+<meta name="description" content="Malgeul — speak, and it becomes text. Tap, talk, and your words are typed into any app's text field.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/ppt2pro-icon.svg">
+</head>
+<body>
+<header class="sub-hero">
+  <span class="hero-badge">Android · Free · MIT License · Public Beta</span>
+  <h1>Malgeul</h1>
+  <p>Malgeul — speak, and it becomes text. Tap, talk, and your words are typed into any app's text field.</p>
+  <div class="hero-actions">
+    <a class="btn-hero" href="https://github.com/organist1004/malgeul/releases/latest">Download APK (v0.9.0)</a>
+    <a class="btn-hero secondary" href="https://github.com/organist1004/malgeul">GitHub &amp; Server Guide</a>
+  </div>
+</header>
+<nav class="topbar narrow">
+  <div class="back"><a href="../index.html">← All Sulhee Series apps</a></div>
+  <div class="lang"><strong>English</strong> | <a href="index-ko.html" onclick="try{localStorage.setItem('sulhee-lang','ko')}catch(e){}">한국어</a></div>
+</nav>
+<main class="narrow">
+  <section class="card">
+    <h2>About Malgeul</h2>
+    <p>Malgeul is a floating voice dictation app for Android transcribed by <strong>your own Mac</strong>, not a cloud service. Tap the floating microphone button over any app, speak, and tap again to send — your audio travels only over your private <a href="https://tailscale.com">Tailscale</a> network to your own transcription server, and the text is pasted directly into the focused input field.</p>
+    <p>There is no developer server, no account, and no analytics. Your voice never leaves your own devices.</p>
+    <div class="callout"><strong>Beta notice:</strong> Malgeul is currently in public beta (latest release <code>v0.9.0</code>). Please report any issues through GitHub Issues or the Telegram log bot below.</div>
+  </section>
+
+  <section class="card">
+    <h2>Key features</h2>
+    <ul class="features">
+      <li><strong>Floating dictation button</strong> — follows the active text field, hides when the keyboard closes, and remembers its dragged offset if you move it.</li>
+      <li><strong>Tap to talk, long-press to cancel</strong> — tap once to start recording (keeps recording after you lift your finger), tap again to stop and send, or long-press while recording to cancel without sending.</li>
+      <li><strong>Transcription queue</strong> — start recording the next sentence while the previous one is still being transcribed; nothing is lost.</li>
+      <li><strong>Local transcription history</strong> — keeps your dictation history inside the app on your phone, with a waveform indicator while transcribing.</li>
+      <li><strong>Custom word hints</strong> — add frequently used names and terms so the model spells them the way you do.</li>
+      <li><strong>Model selection in settings</strong> — Turbo by default. Only models selected and downloaded during server setup will work.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Screenshots</h2>
+    <div class="shots-grid cols-3">
+      <figure class="shot-item">
+        <img src="images/dictation.png" alt="Malgeul dictation screen with floating button status" loading="lazy">
+        <figcaption>Dictation &amp; status</figcaption>
+      </figure>
+      <figure class="shot-item">
+        <img src="images/history.jpg" alt="Malgeul transcription history screen" loading="lazy">
+        <figcaption>History &amp; log sharing</figcaption>
+      </figure>
+      <figure class="shot-item">
+        <img src="images/settings.jpg" alt="Malgeul settings screen showing server address and model choice" loading="lazy">
+        <figcaption>Settings &amp; server setup</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Demo video</h2>
+    <div class="video-placeholder">
+      <div class="play-icon" aria-hidden="true">▶</div>
+      <p>Video coming soon</p>
+      <span>A walkthrough clip will be added here.</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Install, requirements &amp; notes</h2>
+    <div class="meta-grid">
+      <div class="meta-box">
+        <h3>Requirements</h3>
+        <ul class="plain">
+          <li>Android 8.0 (API 26) or later</li>
+          <li>A Mac that stays awake while dictating (server is currently macOS-only; Windows/Linux not yet supported)</li>
+          <li>Tailscale installed and signed in with the same account on both phone and Mac</li>
+        </ul>
+      </div>
+      <div class="meta-box">
+        <h3>License &amp; Privacy</h3>
+        <ul class="plain">
+          <li>Free &amp; open source — <a href="https://github.com/organist1004/malgeul/blob/main/LICENSE">MIT License</a></li>
+          <li>Audio sent only to your tailnet address (<code>100.x.x.x</code> or <code>*.ts.net</code>)</li>
+          <li>No account, no analytics, no third-party transcription service</li>
+          <li><a href="https://organist.kr/privacy-malgeul.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin:20px 0 8px;color:var(--primary-dark);font-size:17px;">First setup</h3>
+    <ol class="steps">
+      <li>Follow the <a href="https://github.com/organist1004/malgeul/blob/main/docs/server-setup.md">Mac server setup guide</a> before installing.</li>
+      <li>Download the latest APK from <a href="https://github.com/organist1004/malgeul/releases/latest">GitHub Releases</a> and enter your Mac's Tailscale address or MagicDNS name.</li>
+      <li>Grant microphone permission and enable the Malgeul accessibility service (if blocked by "restricted setting", allow restricted settings in App info first).</li>
+      <li>Tap any text field, tap the floating button to record, speak, and tap again to send.</li>
+    </ol>
+    <p class="note" style="margin-top:14px;">Distributed directly via GitHub (not the Play Store), so Android may ask you to allow installs from this source and Play Protect may show a warning. Check that your download is from the official Releases page.</p>
+    <p class="note" style="margin-top:8px;">Need help or want to send a log? Reach <a href="https://t.me/sulhee_log_bot">@sulhee_log_bot</a> on Telegram (fastest: History tab → Send log) or open a <a href="https://github.com/organist1004/malgeul/issues">GitHub Issue</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>More in Sulhee Series</h2>
+    <div class="cross-links">
+      <a class="cross-card" href="../foldersync/"><strong>Sulhee FolderSync</strong><span>Two-way Android ↔ Google Drive folder sync</span></a>
+      <a class="cross-card" href="../cheatkey/"><strong>CheatKey</strong><span>Hold a key to view & click macOS shortcuts</span></a>
+      <a class="cross-card" href="../ppt2pro/"><strong>PPT2Pro</strong><span>Worship PPTX to ProPresenter converter</span></a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Sulhee Series · organist.kr · <a href="../index.html">Sulhee Series</a></footer>
+</body>
+</html>
