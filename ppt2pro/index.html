@@ -37,6 +37,13 @@
   .open-btn { display: inline-block; background: #5e35b1; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 16px; }
   .cta { text-align: center; }
   .note { color: #888; font-size: 14px; }
+  .shots-grid { display: grid; gap: 16px; }
+  .shots-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .shots-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 720px) { .shots-grid.cols-3, .shots-grid.cols-2 { grid-template-columns: 1fr; } }
+  .shot-item { margin: 0; background: #f7f5fc; border: 1px solid #e6e1f0; border-radius: 10px; overflow: hidden; }
+  .shot-item img { display: block; width: 100%; height: auto; }
+  .shot-item figcaption { font-size: 13px; color: #888; padding: 8px 10px; }
   .back { font-size: 14px; }
   footer { text-align: center; color: #888; font-size: 14px; padding: 24px; }
 </style>
@@ -83,6 +90,24 @@
   <section class="card">
     <h2>The app</h2>
     <p>PPT2Pro is a <strong>paid app for macOS and Windows</strong>. The app edition saves .probundle files and installs them into ProPresenter for you, so the converted presentation is ready to open on Sunday morning.</p>
+  </section>
+
+  <section class="card">
+    <h2>Screenshots</h2>
+    <div class="shots-grid cols-3">
+      <figure class="shot-item">
+        <img src="images-en/main.png" alt="PPT2Pro main window — PowerPoint input and conversion options" loading="lazy">
+        <figcaption>Main window</figcaption>
+      </figure>
+      <figure class="shot-item">
+        <img src="images-en/result.png" alt="PPT2Pro after converting the built-in sample deck, showing the live cue preview" loading="lazy">
+        <figcaption>Conversion result — live cue preview</figcaption>
+      </figure>
+      <figure class="shot-item">
+        <img src="images-en/detail.png" alt="PPT2Pro export options with verified ProPresenter install and slide thumbnails" loading="lazy">
+        <figcaption>Export &amp; ProPresenter install</figcaption>
+      </figure>
+    </div>
   </section>
 </main>
 <footer>© 2026 Jaewon Yun · <a href="../index.html">Sulhee Series</a></footer>
