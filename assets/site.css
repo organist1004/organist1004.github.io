@@ -367,3 +367,7 @@ footer a { color: var(--primary); }
   header.sub-hero h1 { font-size: 28px; }
   .card, .app { padding: 20px 18px; }
 }
+
+header { position: relative; }
+.site-logo { position: absolute; top: 14px; left: 14px; line-height: 0; }
+.site-logo img { width: 44px; height: 44px; border-radius: 10px; display: block; box-shadow: 0 2px 8px rgba(0,0,0,.28); }
