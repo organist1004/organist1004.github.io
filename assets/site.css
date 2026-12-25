@@ -672,7 +672,9 @@ code {
 .contact-qr { text-align: center; }
 .contact-qr img { border-radius: 10px; border: 1px solid var(--border); background: #FFFFFF; padding: 6px; }
 .contact-qr span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-[data-theme="dark"] .email-img { background: #FFFFFF; padding: 4px 8px; border-radius: 6px; }
+.email-img-dark { display: none; }
+[data-theme="dark"] .email-img-light { display: none; }
+[data-theme="dark"] .email-img-dark { display: inline; }
 
 footer.site-footer {
   border-top: 1px solid var(--border);
