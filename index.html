@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem('sulhee-theme');if(t!=='light'&&t!=='dark'){var h=new Date().getHours();t=(h>=7&&h<19)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var q=new URLSearchParams(location.search).get('lang');if(q==='ko'){localStorage.setItem('sulhee-lang','ko');location.replace('index-ko.html');return;}if(q==='en'){localStorage.setItem('sulhee-lang','en');}else{var p=localStorage.getItem('sulhee-lang');if(p==='ko'){location.replace('index-ko.html');return;}if(!p){var ls=navigator.languages||[navigator.language||'en'];for(var i=0;i<ls.length;i++){if(/^ko/i.test(ls[i])){location.replace('index-ko.html');return;}}}}}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <title>organist.kr — Sulhee Series</title>
-<meta name="description" content="Small, honest tools for personal use — PPT2Pro, CheatKey, Malgeul, and Sulhee FolderSync.">
+<meta name="description" content="Small, honest tools for personal use — PPT2Pro, CheatKey, DockPin, Malgeul, and Sulhee FolderSync.">
 <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
@@ -24,6 +24,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="ppt2pro/">PPT2Pro</a>
         <a href="cheatkey/">CheatKey</a>
+        <a href="dockpin/">DockPin</a>
         <a href="malgeul/">Malgeul</a>
         <a href="foldersync/">FolderSync</a>
         <a href="privacy/">Privacy</a>
@@ -115,6 +116,15 @@
 
     <article class="app-card">
       <div>
+        <span class="pill">macOS Utility</span>
+        <h3>DockPin</h3>
+        <p>A lightweight menu bar utility that keeps your macOS Dock locked to one display on multi-monitor setups.</p>
+      </div>
+      <div><a class="btn btn-primary" href="dockpin/index.html">Learn more</a></div>
+    </article>
+
+    <article class="app-card">
+      <div>
         <span class="pill">Android · Free · Donationware · MIT</span>
         <h3>Malgeul</h3>
         <p>Speak, and it becomes text — tap, talk, and your words are typed into any app's text field using your own Mac.</p>
@@ -149,7 +159,7 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <span>© 2026 Sulhee Series · organist.kr</span>
-    <div class="footer-links"><a href="index.html">Home</a><a href="ppt2pro/">PPT2Pro</a><a href="cheatkey/">CheatKey</a><a href="malgeul/">Malgeul</a><a href="foldersync/">FolderSync</a><a href="privacy/">Privacy</a></div>
+    <div class="footer-links"><a href="index.html">Home</a><a href="ppt2pro/">PPT2Pro</a><a href="cheatkey/">CheatKey</a><a href="dockpin/">DockPin</a><a href="malgeul/">Malgeul</a><a href="foldersync/">FolderSync</a><a href="privacy/">Privacy</a></div>
   </div>
 </footer>
 </body>
