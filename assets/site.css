@@ -196,6 +196,9 @@ a:hover { color: var(--accent-deep); }
   display: block;
   flex-shrink: 0;
 }
+.brand-mark-dark { display: none; }
+[data-theme="dark"] .brand-mark-light { display: none; }
+[data-theme="dark"] .brand-mark-dark { display: block; }
 .brand-mark .front-pipes { color: var(--accent-deep); }
 [data-theme="dark"] .brand-mark .front-pipes { color: var(--accent); }
 .brand-mark .pipe-mouths { fill: var(--pipe-mouth); }
