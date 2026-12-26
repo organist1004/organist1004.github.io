@@ -826,3 +826,46 @@ footer.site-footer {
 @media (max-width: 640px) {
   .cross-links.four-up { grid-template-columns: 1fr; }
 }
+
+.pin-family-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+.pin-family-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 19px;
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(24, 19, 38, 0.14);
+}
+[data-theme="dark"] .pin-family-icon {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+@media (max-width: 480px) {
+  .pin-family-icons { gap: 10px; }
+  .pin-family-icon { width: 68px; height: 68px; border-radius: 15px; }
+}
+img.pin-mini-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex: 0 0 44px;
+  display: block;
+}
+.detail-hero-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  display: block;
+  margin: 0 auto 14px;
+  object-fit: cover;
+  box-shadow: 0 4px 16px rgba(24, 19, 38, 0.16);
+}
+[data-theme="dark"] .detail-hero-icon {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
