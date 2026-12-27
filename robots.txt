@@ -1,5 +1,5 @@
 # organist.kr — robots.txt
-# Updated: 2026-12-26
+# Updated: 2026-12-27 (verified for Coming Soon v1: /pro2show/, /proofsort/ allowed)
 
 User-agent: *
 Allow: /
