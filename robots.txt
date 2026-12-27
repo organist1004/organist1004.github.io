@@ -1,0 +1,12 @@
+# organist.kr — robots.txt
+# Updated: 2026-12-26
+
+User-agent: *
+Allow: /
+
+# Exclude internal / retired paths (not for indexing)
+Disallow: /converter/
+Disallow: /fonts_diff/
+Disallow: /patches/
+
+Sitemap: https://organist.kr/sitemap.xml

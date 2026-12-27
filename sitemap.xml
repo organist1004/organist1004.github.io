@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://organist.kr/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/index-ko.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/ppt2pro/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/ppt2pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/ppt2pro/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/ppt2pro/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/ppt2pro/index-ko.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/ppt2pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/ppt2pro/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/ppt2pro/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/cheatkey/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/cheatkey/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/cheatkey/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/cheatkey/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/cheatkey/index-ko.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/cheatkey/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/cheatkey/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/cheatkey/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/pin/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/pin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/pin/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/pin/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/pin/index-ko.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/pin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/pin/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/pin/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/dockpin/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/dockpin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/dockpin/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/dockpin/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/dockpin/index-ko.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/dockpin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/dockpin/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/dockpin/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/displaypin/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/displaypin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/displaypin/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/displaypin/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/displaypin/index-ko.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/displaypin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/displaypin/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/displaypin/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/windowpin/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/windowpin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/windowpin/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/windowpin/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/windowpin/index-ko.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/windowpin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/windowpin/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/windowpin/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/malgeul/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/malgeul/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/malgeul/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/malgeul/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/malgeul/index-ko.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/malgeul/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/malgeul/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/malgeul/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/foldersync/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/foldersync/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/foldersync/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/foldersync/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/foldersync/index-ko.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/foldersync/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/foldersync/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/foldersync/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/privacy/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/privacy/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/privacy/"/>
+  </url>
+  <url>
+    <loc>https://organist.kr/privacy/index-ko.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://organist.kr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://organist.kr/privacy/index-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://organist.kr/privacy/"/>
+  </url>
+</urlset>
