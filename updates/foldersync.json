@@ -1,24 +1,23 @@
 {
   "schema_version": 1,
   "app_id": "foldersync",
-  "notice_id": "foldersync-2026-12-27-updatecheck-test",
-  "type": "notice",
+  "notice_id": "foldersync-2.3.4-release",
+  "type": "release",
   "severity": "normal",
-  "published_at": "2026-12-28T06:34:30Z",
-  "expires_at": "2027-01-31T00:00:00Z",
-  "title_ko": "[테스트] 마중배웅 업데이트 알림 테스트",
-  "title_en": "[Test] FolderSync Update-Check Test",
-  "summary_ko": "앱 내 릴리스 알림(UpdateChecker) 동작 확인용 테스트 공지입니다.",
-  "summary_en": "Test notice to verify the in-app release notification (UpdateChecker).",
+  "published_at": "2026-12-28T07:24:00Z",
+  "title_ko": "마중배웅 2.3.4 정식 릴리스",
+  "title_en": "FolderSync 2.3.4 official release",
+  "summary_ko": "보존 모드가 해제됐습니다. 서버 검증과 7일 격리 기간을 거친 원본만 정리됩니다. 업데이트 공지는 상단 배너로 통일됐습니다.",
+  "summary_en": "Preserve mode is off: originals are cleaned up only after server verification and a 7-day quarantine. Update notices now appear as a top banner.",
   "notes_url": "https://organist.kr/foldersync/",
   "platforms": {
     "android": {
-      "latest_version": "2.3.0",
-      "latest_build": 37,
+      "latest_version": "2.3.4",
+      "latest_build": 41,
       "min_safe_version": "2.2.17",
-      "download_url": "https://github.com/organist1004/sulhee-foldersync/releases/latest",
-      "sha256": "6c81331d0956a6f7027c5414ca5fe8b73ef2528d2b3b29ddd1576ab77b481805"
+      "download_url": "https://github.com/organist1004/foldersync/releases/download/v2.3.4/foldersync_v2.3.4.apk",
+      "sha256": "5916647fae8e0733be3f07a8b2d3cf1048a265d697713072adf8ce89c38ae79d",
+      "size_bytes": 3073514
     }
-  },
-  "_todo_sulhee": "min_safe_version은 보수적으로 보존 모드('2.2.17')로 표기함 — 정식 릴리스 전 '2.2.17' vs '2.3.0' 최종 확정 필요. download_url도 최종 GitHub 릴리스 태그/APK 직링크로 교체하거나 배포 시점 확인 필요."
+  }
 }
