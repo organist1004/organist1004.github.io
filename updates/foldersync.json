@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "app_id": "foldersync",
+  "notice_id": "foldersync-2026-12-27-v2.3.0",
+  "type": "release",
+  "severity": "normal",
+  "published_at": "2026-12-27T00:00:00Z",
+  "expires_at": null,
+  "title_ko": "[새 버전] 마중배웅 v2.3.0",
+  "title_en": "[New Release] FolderSync v2.3.0",
+  "summary_ko": "r2 재검증 통과 빌드(versionCode 37). APK 실측 SHA-256 반영 완료 — 배포 시 download_url 및 min_safe_version 최종 확인 필요.",
+  "summary_en": "r2-verified build (versionCode 37) with measured APK SHA-256. Confirm final download_url and min_safe_version on release.",
+  "notes_url": "https://organist.kr/foldersync/",
+  "platforms": {
+    "android": {
+      "latest_version": "2.3.0",
+      "latest_build": 37,
+      "min_safe_version": "2.2.17",
+      "download_url": "https://github.com/organist1004/sulhee-foldersync/releases/latest",
+      "sha256": "6c81331d0956a6f7027c5414ca5fe8b73ef2528d2b3b29ddd1576ab77b481805"
+    }
+  },
+  "_todo_sulhee": "min_safe_version은 보수적으로 보존 모드('2.2.17')로 표기함 — 정식 릴리스 전 '2.2.17' vs '2.3.0' 최종 확정 필요. download_url도 최종 GitHub 릴리스 태그/APK 직링크로 교체하거나 배포 시점 확인 필요."
+}
