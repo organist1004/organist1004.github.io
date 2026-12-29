@@ -1,1 +1,25 @@
-{"app_id":"malgeul","expires_at":"2027-01-31T00:00:00Z","notes_url":"https://organist.kr/malgeul/","notice_id":"malgeul-2026-12-27-updatecheck-test","platforms":{"android":{"download_url":"https://github.com/organist1004/malgeul/releases","latest_build":82,"latest_version":"0.9.2","min_safe_version":"0.9.0"}},"published_at":"2026-12-28T01:02:20Z","schema_version":1,"severity":"normal","summary_en":"Test notice to verify the in-app release notification (UpdateChecker), including the Malgeul v0.9.2 test build.","summary_ko":"앱 내 릴리스 알림(UpdateChecker) 동작 확인용 테스트 공지입니다. 말글 v0.9.2 테스트 빌드 안내를 포함합니다.","title_en":"[Test] Malgeul Update-Check Test","title_ko":"[테스트] 말글 업데이트 알림 테스트","type":"notice"}
+{
+  "schema_version": 1,
+  "app_id": "malgeul",
+  "notice_id": "malgeul-1.0.0-release",
+  "type": "release",
+  "severity": "normal",
+  "published_at": "2026-12-29T02:39:48Z",
+  "expires_at": null,
+  "title_ko": "말글 v1.0.0 정식 출시",
+  "title_en": "Malgeul v1.0.0 official release",
+  "summary_ko": "말글 정식 1.0 버전이 출시되었습니다. 폴더블 접힘·펼침 공통 버튼의 상대 크기를 전체 화면 끝까지 정렬하고 화면비 기반 form 판정을 적용했으며, 3채널 진단 로그 표준(보내기 버튼)을 반영했습니다.",
+  "summary_en": "Malgeul v1.0.0 is officially released with full-edge relative button sizing across folded and unfolded foldable displays, aspect-ratio form detection, and the 3-channel diagnostic log sharing standard.",
+  "notes_url": "https://organist.kr/malgeul/",
+  "release_url": "https://github.com/organist1004/malgeul/releases/tag/v1.0.0",
+  "platforms": {
+    "android": {
+      "latest_version": "1.0.0",
+      "latest_build": 96,
+      "min_safe_version": "0.9.0",
+      "download_url": "https://github.com/organist1004/malgeul/releases/download/v1.0.0/malgeul_v1.0.0.apk",
+      "sha256": "114df8f5f4dbcf0ff6233aae356e684062cd73eefb4bb2d1b441e8e2eecd1720",
+      "size_bytes": 2099219
+    }
+  }
+}
