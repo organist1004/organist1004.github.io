@@ -87,14 +87,14 @@
       <li>The address you enter in the app is built from this Tailscale address. The address and QR code the install script prints at the end are the most reliable source.</li>
       <li>The MagicDNS name is recommended: it stays the same even if the IP changes.</li>
     </ol>
-    <div class="callout" style="margin-top:14px;"><strong>Note:</strong> A LAN address your router assigns, such as <code>192.168.x.x</code>, will not work — the app does not accept it. Malgeul accepts only tailnet addresses (<code>100.64.0.0/10</code> or <code>*.ts.net</code>) by design, so your voice can never be sent to a random internet server by mistake.</div>
+    <div class="callout" style="margin-top:14px;"><strong>Note:</strong> A LAN address your router assigns, such as <code>192.168.x.x</code>, will not work — the app does not accept it. Malgeul accepts only tailnet addresses (<code>100.64.0.0/10</code> or <code>*.ts.net</code>) by default, so your voice can never be sent to a random internet server by mistake.</div>
   </section>
 
   <section class="card">
     <h2>Step 5. Enter the server address in the app</h2>
     <ol class="steps">
       <li>Open Malgeul's settings and enter the address the install script printed. Scanning the QR code is the most reliable way.</li>
-      <li>If you type the address by hand, use the Mac's Tailscale address (<code>100.x.x.x</code>) or its MagicDNS name. The server port is <strong>8000</strong>. (Ports 8001/8002 are the transcription engines inside the Mac; the app cannot reach them.)</li>
+      <li>Enter your Mac's Tailscale IP (<code>100.x.x.x</code>) or MagicDNS name (<code>your-mac.tail-xxxx.ts.net</code>). The app accepts a bare host, <code>host:port</code>, <code>http://host:8000</code>, or the full URL printed by the install script ending in <code>/api/v1/transcribe</code>. If you omit http:// or the port on HTTP, Malgeul automatically uses http:// and port 8000 (and strips <code>/api/v1/transcribe</code>, <code>/api/v1/health</code>, <code>/api/v1</code>, or <code>/api</code>). Only Tailscale addresses (<code>100.64.0.0/10</code> or <code>*.ts.net</code>) are accepted by default. (Ports 8001/8002 are the transcription engines inside the Mac; the app cannot reach them.)</li>
       <li>Use the connection test in settings to confirm the app can reach the server.</li>
     </ol>
     <div style="border:1.5px dashed #b9c0cc;border-radius:12px;padding:22px 14px;text-align:center;color:#7a828f;margin-top:14px;">Screenshot placeholder — the server address field in Malgeul's settings</div>

@@ -87,14 +87,14 @@
       <li>앱에 입력할 주소는 이 Tailscale 주소로 만드는 주소입니다. 설치 스크립트가 마지막에 출력한 주소와 QR 코드가 가장 확실합니다.</li>
       <li>MagicDNS 이름을 권장합니다: IP 주소가 바뀌어도 이름은 그대로 유지됩니다.</li>
     </ol>
-    <div class="callout" style="margin-top:14px;"><strong>주의:</strong> 공유기가 할당하는 <code>192.168.x.x</code> 같은 집 안 로컬 IP는 앱이 받지 않습니다. 말글은 설계상 테일넷 주소(<code>100.64.0.0/10</code> 또는 <code>*.ts.net</code>)만 허용합니다 — 음성이 실수로 임의의 인터넷 서버로 전송되는 일이 없도록 하기 위해서입니다.</div>
+    <div class="callout" style="margin-top:14px;"><strong>주의:</strong> 공유기가 할당하는 <code>192.168.x.x</code> 같은 집 안 로컬 IP는 앱이 받지 않습니다. 말글은 기본 설정에서 테일넷 주소(<code>100.64.0.0/10</code> 또는 <code>*.ts.net</code>)만 허용합니다 — 음성이 실수로 임의의 인터넷 서버로 전송되는 일이 없도록 하기 위해서입니다.</div>
   </section>
 
   <section class="card">
     <h2>5단계. 앱에 서버 주소 입력</h2>
     <ol class="steps">
       <li>말글 설정 화면을 열고 서버 주소 입력란에, 설치 스크립트가 출력한 주소를 입력합니다. QR 코드가 있으면 스캔하는 것이 가장 확실합니다.</li>
-      <li>직접 입력할 때는 맥의 Tailscale 주소(<code>100.x.x.x</code>)나 MagicDNS 이름으로 입력하세요. 서버 포트는 <strong>8000</strong>입니다. (포트 8001/8002는 맥 내부의 전사 엔진용으로, 앱이 접근할 수 없습니다.)</li>
+      <li>Mac의 Tailscale IP(<code>100.x.x.x</code>) 또는 MagicDNS 이름(<code>your-mac.tail-xxxx.ts.net</code>)을 입력하세요. 호스트/IP만 입력해도 되며, <code>host:port</code>, <code>http://host:8000</code>, 설치 스크립트가 출력하는 <code>/api/v1/transcribe</code> 포함 전체 URL도 모두 사용할 수 있습니다. http://나 포트를 생략하면 자동으로 http://와 기본 포트 8000을 적용하고, <code>/api/v1/transcribe</code>·<code>/api/v1/health</code>·<code>/api/v1</code>·<code>/api</code> 접미사는 자동으로 정리합니다. 기본 설정에서는 Tailscale 주소(<code>100.64.0.0/10</code> 또는 <code>*.ts.net</code>)만 허용됩니다. (포트 8001/8002는 맥 내부의 전사 엔진용으로, 앱이 접근할 수 없습니다.)</li>
       <li>설정의 연결 테스트로 앱이 서버에 닿는지 확인합니다.</li>
     </ol>
     <div style="border:1.5px dashed #b9c0cc;border-radius:12px;padding:22px 14px;text-align:center;color:#7a828f;margin-top:14px;">스크린샷 자리 — 말글 설정의 서버 주소 입력 화면</div>
