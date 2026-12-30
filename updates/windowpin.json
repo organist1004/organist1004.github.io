@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "app_id": "windowpin",
+  "notices": [
+    {
+      "notice_id": "windowpin-1.0.0-release",
+      "type": "release",
+      "severity": "normal",
+      "published_at": "2026-12-30T04:18:12Z",
+      "title_ko": "제자리 1.0.0 정식 릴리스",
+      "title_en": "WindowPin 1.0.0 official release",
+      "summary_ko": "제자리 1.0.0 정식 릴리스입니다. 확정된 새 아이콘(3분할 창+압정)을 적용했고, 메뉴 상단에 앱 이름과 버전이 표시됩니다. Automator판도 1.0.0으로 함께 제공합니다.",
+      "summary_en": "WindowPin 1.0.0 is the first official release: the finalized window-and-pushpin icon, an app-name-and-version header at the top of the menu, and the Automator edition at 1.0.0.",
+      "notes_url": "https://organist.kr/windowpin/",
+      "platforms": {
+        "macos": {
+          "latest_version": "1.0.0",
+          "latest_build": "7",
+          "min_safe_version": "0.0.0",
+          "download_url": "https://github.com/organist1004/windowpin/releases/download/v1.0.0/WindowPin_v1.0.0_macOS.zip",
+          "sha256": "db3ae8cae14d7044cf3b47dfb6cdd683ca82e02619ee617bd900bdd67b47fdb5",
+          "size_bytes": 272257
+        }
+      }
+    }
+  ]
+}
