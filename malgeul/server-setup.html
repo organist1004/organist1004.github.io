@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malgeul Server Setup Guide — From macOS Server Install to App Connection</title>
+<meta name="description" content="How to install the Malgeul transcription server on your own Mac (macOS) — what you need, connecting with Tailscale, the install script, checking the server is running, entering the address in the app, and troubleshooting, step by step for beginners. Windows and Linux servers are in preparation.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<header class="sub-hero" style="position:relative">
+  <a class="site-logo" href="../index.html" style="position:absolute;top:20px;left:20px;line-height:0;display:block"><img src="../assets/logo.png" alt="Sulhee Series home" width="36" height="36" style="width:36px;height:36px;display:block;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.28)"></a>
+  <span class="hero-badge">Malgeul · Server Setup Guide</span>
+  <h1>Malgeul Server Setup</h1>
+  <p>The Malgeul app does not transcribe by itself. Your voice is sent to a transcription server running on your own computer, and this guide walks you through installing that server and connecting the app to it, step by step.</p>
+</header>
+<nav class="topbar narrow">
+  <div class="back"><a href="index.html">← Back to the Malgeul page</a></div>
+  <div class="lang"><strong>English</strong> | <a href="server-setup-ko.html">한국어</a></div>
+</nav>
+<main class="narrow">
+  <section class="card">
+    <h2>Which computer should run the server?</h2>
+    <p>Install the transcription server on a computer you keep on while you dictate. Support by platform:</p>
+    <ul class="plain">
+      <li><strong><a href="#macos">macOS server</a></strong> — available now. The setup steps are below.</li>
+      <li><strong><a href="#windows">Windows server</a></strong> — in preparation</li>
+      <li><strong><a href="#linux">Linux server</a></strong> — in preparation</li>
+    </ul>
+    <p class="note" style="margin-top:10px;">Dictation only works while the server computer is awake. If it is off or asleep, transcription fails, so keep it awake during the hours you dictate.</p>
+  </section>
+
+  <h2 id="macos" style="margin:30px 0 6px;">Setting up the macOS server</h2>
+
+  <section class="card">
+    <h2>What you need</h2>
+    <ul class="plain">
+      <li>A Mac to run the server (Apple Silicon recommended for speed)</li>
+      <li>A <a href="https://tailscale.com">Tailscale</a> account — free for personal use. It connects the Mac and your dictation device under the same account.</li>
+      <li>Free disk space — a few GB for the model download and installation, and about 9 GB if you pick the Cohere Transcribe 2.0 model.</li>
+      <li>A device to dictate with — the Android app is officially released; the iOS and iPadOS apps are preparing for App Store submission, and the macOS app is preparing for public release. Each app connects to the same server once it is available.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Step 1. Connect both devices with Tailscale</h2>
+    <ol class="steps">
+      <li>Install Tailscale on the Mac and sign in.</li>
+      <li>Install Tailscale on the dictation device and sign in <strong>with the same account</strong>.</li>
+      <li>Confirm both devices show as connected in the Tailscale app.</li>
+    </ol>
+    <div style="border:1.5px dashed #b9c0cc;border-radius:12px;padding:22px 14px;text-align:center;color:#7a828f;margin-top:14px;">Screenshot placeholder — the Tailscale app showing both the Mac and the dictation device as connected</div>
+    <p class="note" style="margin-top:10px;">This step is yours to do — nobody can join your devices to your account for you.</p>
+  </section>
+
+  <section class="card">
+    <h2>Step 2. Run the server install script</h2>
+    <p>The server runs whisper.cpp's <code>whisper-server</code> behind a small routing wrapper that the app talks to. You do not install these pieces by hand — one install script does everything.</p>
+    <ol class="steps">
+      <li>Download the server install script (<code>install_malgeul_server.sh</code>) from the <a href="https://github.com/organist1004/malgeul/releases">Malgeul releases page</a>.</li>
+      <li>Open Terminal, go to the folder you downloaded it to, and run: <code>bash install_malgeul_server.sh</code></li>
+      <li>The script checks the prerequisites first — Tailscale before anything is installed, so a missing prerequisite stops it early. If Homebrew is missing it offers to install it for you (Homebrew's own installer may ask for your Mac password; its "Next steps" PATH notes can be ignored, the script finds Homebrew itself). It then asks you to pick a model, checks the disk has room, installs the transcription engine or runtime first, downloads the model and verifies it (size and SHA-256), installs the wrapper, and registers everything to start automatically at login.</li>
+      <li>At the end the script tests itself — a health check plus a real transcription test — and only then prints your server address with a QR code. If anything fails, it stops and tells you what failed and which log file to check.</li>
+    </ol>
+    <div style="border:1.5px dashed #b9c0cc;border-radius:12px;padding:22px 14px;text-align:center;color:#7a828f;margin-top:14px;">Screenshot placeholder — the Terminal window at the end of installation, showing the QR code and server address</div>
+    <div class="callout" style="margin-top:14px;"><strong>Note:</strong> The app lets you choose a transcription model, but only the model you select and download during server installation will work.</div>
+    <p style="margin-top:14px;">Pick one model to start. Turbo (<code>large-v3-turbo</code>) is the recommended default: fast, and accurate enough for everyday dictation. The full <code>large-v3</code> model is slower and slightly more accurate. Cohere Transcribe 2.0 can also be picked during installation: instead of whisper-server it runs on a dedicated Python environment that the script sets up for it. Have about 9 GB of disk free before starting that option (a ~4.3 GB model, ~2–3 GB of Python packages, and room to download them); the script checks first and stops early if there is not enough. One caveat with Cohere: the first dictation after installation — and again after each Mac reboot — can take about 45 seconds while the model loads, and the app may report that one as failed. The recording is kept in the app's history, so just transcribe it again; after the first success the model stays loaded for as long as it remains the selected model, and dictation is fast from then on.</p>
+  </section>
+
+  <section class="card">
+    <h2>Step 3. Running the server — and checking it is up</h2>
+    <p>Once installation finishes, there is nothing to start by hand. The server is registered to start automatically at login, so it runs whenever you are logged in on the Mac. After a reboot, it starts again as soon as you log in.</p>
+    <p style="margin-top:10px;">To check the server is really up, open a browser on the Mac or the dictation device and go to this address (Step 4 explains how to find your Mac's Tailscale address):</p>
+    <p style="margin-top:8px;"><code>http://&lt;your Mac's Tailscale address&gt;:8000/api/v1/health</code></p>
+    <p style="margin-top:8px;">If the page shows <code>{"status": "ok"}</code>, the server is running normally.</p>
+    <div style="border:1.5px dashed #b9c0cc;border-radius:12px;padding:22px 14px;text-align:center;color:#7a828f;margin-top:14px;">Screenshot placeholder — a browser showing the {"status": "ok"} response</div>
+  </section>
+
+  <section class="card">
+    <h2>Step 4. Finding your server address</h2>
+    <ol class="steps">
+      <li>Open the Tailscale icon in the Mac's menu bar to see this Mac's Tailscale address (<code>100.x.x.x</code>) and its MagicDNS name (<code>your-mac.tail-xxxx.ts.net</code>).</li>
+      <li>The address you enter in the app is built from this Tailscale address. The address and QR code the install script prints at the end are the most reliable source.</li>
+      <li>The MagicDNS name is recommended: it stays the same even if the IP changes.</li>
+    </ol>
+    <div class="callout" style="margin-top:14px;"><strong>Note:</strong> A LAN address your router assigns, such as <code>192.168.x.x</code>, will not work — the app does not accept it. Malgeul accepts only tailnet addresses (<code>100.64.0.0/10</code> or <code>*.ts.net</code>) by design, so your voice can never be sent to a random internet server by mistake.</div>
+  </section>
+
+  <section class="card">
+    <h2>Step 5. Enter the server address in the app</h2>
+    <ol class="steps">
+      <li>Open Malgeul's settings and enter the address the install script printed. Scanning the QR code is the most reliable way.</li>
+      <li>If you type the address by hand, use the Mac's Tailscale address (<code>100.x.x.x</code>) or its MagicDNS name. The server port is <strong>8000</strong>. (Ports 8001/8002 are the transcription engines inside the Mac; the app cannot reach them.)</li>
+      <li>Use the connection test in settings to confirm the app can reach the server.</li>
+    </ol>
+    <div style="border:1.5px dashed #b9c0cc;border-radius:12px;padding:22px 14px;text-align:center;color:#7a828f;margin-top:14px;">Screenshot placeholder — the server address field in Malgeul's settings</div>
+    <p class="note" style="margin-top:10px;">The iOS and iPadOS apps (preparing for App Store submission) and the macOS app (preparing for public release) will connect the same way once they are available.</p>
+  </section>
+
+  <section class="card">
+    <h2>Step 6. Check it works — your first dictation</h2>
+    <ol class="steps">
+      <li>Grant Malgeul the microphone permission.</li>
+      <li>On the Android app, enable the Malgeul accessibility service (Settings → Accessibility → Malgeul). If Android shows a "restricted setting" block, open Malgeul's app info page, allow restricted settings from its menu, then enable the service again.</li>
+      <li>Tap into any text field. Tap the floating microphone button once to start recording, say a sentence, then tap it again to stop and send. If the text appears in the field, you are done.</li>
+    </ol>
+    <p class="note" style="margin-top:10px;">With the Cohere Transcribe 2.0 model, the first dictation after installation or a reboot can take about 45 seconds. The recording stays in your history, so if it is reported as failed, just transcribe it again.</p>
+  </section>
+
+  <section class="card">
+    <h2>Common problems and fixes</h2>
+    <ul class="plain">
+      <li><strong>The install script stopped with an error</strong> → the message names the step that failed and the log to check (<code>~/Library/Logs/malgeul-wrapper.log</code> for the wrapper, <code>~/Library/Logs/malgeul-whisper-server.log</code> for the engine). Running the script again is safe: finished steps are skipped and an interrupted model download resumes.</li>
+      <li><strong>You record a sentence, but transcription times out</strong> → the server is unreachable. Check, in order: Mac awake → Tailscale connected on both devices, same account → address in the app matches the Mac's current Tailscale address.</li>
+      <li><strong>You turn on the quick-settings tile, but the floating button does not appear and Malgeul's settings screen opens instead</strong> → the accessibility service has been turned off (this can happen on its own). Check Settings → Accessibility → Malgeul and turn it back on.</li>
+      <li><strong>Names come out spelled wrong</strong> → add them to your word hints in Malgeul's settings. Hints are sent with each transcription request.</li>
+      <li><strong>Transcription is slow</strong> → you are probably on the full <code>large-v3</code> model, or the Mac is busy. Turbo is the faster default.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Sending a log</h2>
+    <p>If it still does not work, send a log so the problem can be checked. There are two ways:</p>
+    <ol class="steps">
+      <li><strong>Telegram log bot (fastest)</strong> — open <a href="https://t.me/sulhee_log_bot">@sulhee_log_bot</a>, tap <strong>Start</strong>, then share the log from the app (History tab → Send log). Logs sent this way reach the developer directly, so they can be checked quickly.</li>
+      <li><strong>GitHub Issues</strong> — you can also open an issue at <a href="https://github.com/organist1004/malgeul/issues">github.com/organist1004/malgeul/issues</a> and attach the log there.</li>
+    </ol>
+  </section>
+
+  <h2 id="windows" style="margin:30px 0 6px;">Setting up the Windows server</h2>
+  <section class="card">
+    <p><span class="pill">In preparation</span></p>
+    <p style="margin-top:10px;">The Windows server is not supported yet. When support begins, the setup steps will be added here. To use Malgeul today, you need a <a href="#macos">macOS server</a>.</p>
+  </section>
+
+  <h2 id="linux" style="margin:30px 0 6px;">Setting up the Linux server</h2>
+  <section class="card">
+    <p><span class="pill">In preparation</span></p>
+    <p style="margin-top:10px;">The Linux server is not supported yet. When support begins, the setup steps will be added here. To use Malgeul today, you need a <a href="#macos">macOS server</a>.</p>
+  </section>
+</main>
+<footer>© 2026 Sulhee Series · organist.kr · <a href="../index.html">Sulhee Series</a></footer>
+</body>
+</html>
