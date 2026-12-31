@@ -133,8 +133,10 @@
         <h3>Requirements</h3>
         <ul class="plain">
           <li>Android app: Android 8.0 (API 26) or later</li>
-          <li>A Mac that stays awake while dictating (server is currently macOS-only; Windows/Linux not yet supported)</li>
-          <li>Tailscale installed and signed in with the same account on both phone and Mac</li>
+          <li>iOS app: iOS 16.0 or later · iPadOS app: iPadOS 16.0 or later (App Store submission in preparation)</li>
+          <li>macOS app: macOS 14.0 (Sonoma) or later, Apple silicon or Intel (public release in preparation)</li>
+          <li>Transcription server (runs on your own Mac): an Apple silicon Mac with macOS 14.0 or later, 4 GB or more of memory, and at least 3 GB of free storage — the Mac needs to stay awake while dictating (Windows/Linux servers not yet supported)</li>
+          <li>Tailscale installed and signed in with the same account on the client device and the Mac</li>
         </ul>
       </div>
       <div class="meta-box">
@@ -149,11 +151,26 @@
     </div>
     <p class="note" style="margin-top:12px;">Malgeul is donationware. If it saves you time, you can support development with a voluntary donation via <a href="https://www.paypal.com/qrcodes/p2pqrc/Z59MRCA9BJQVC">PayPal</a>.</p>
     <h3>First setup</h3>
+    <p>On every platform, set up the server first: follow the <a href="server-setup.html">server setup guide</a> to install the transcription server on your Mac. (Windows and Linux servers are in preparation.) Then enter the server address in the app — the host name or Tailscale address alone is enough; port 8000 is used automatically.</p>
+    <p><strong>Android</strong></p>
     <ol class="steps">
-      <li>Set up the server first: follow the <a href="server-setup.html">server setup guide</a> to install the transcription server on your Mac. (Windows and Linux servers are in preparation.)</li>
-      <li>Download the latest APK from <a href="https://github.com/organist1004/malgeul/releases/latest">GitHub Releases</a> and enter your Mac's Tailscale address or MagicDNS name.</li>
+      <li>Download the latest APK from <a href="https://github.com/organist1004/malgeul/releases/latest">GitHub Releases</a> and install it.</li>
+      <li>Enter your Mac's Tailscale address or MagicDNS name as the server address.</li>
       <li>Grant microphone permission and enable the Malgeul accessibility service (if blocked by "restricted setting", allow restricted settings in App info first).</li>
       <li>Tap any text field, tap the floating button to record, speak, and tap again to send.</li>
+    </ol>
+    <p><strong>macOS</strong></p>
+    <ol class="steps">
+      <li>Install the Malgeul app (public release in preparation) and enter the server address — if the server runs on the same Mac, enter that Mac's address.</li>
+      <li>Grant microphone permission when asked on your first dictation.</li>
+      <li>For automatic pasting into other apps, allow Malgeul under Accessibility in System Settings. Without it, transcribed text is copied to the clipboard instead.</li>
+      <li>Press Control + Shift + Space to start dictation, speak, and press it again to stop and paste.</li>
+    </ol>
+    <p><strong>iOS / iPadOS</strong></p>
+    <ol class="steps">
+      <li>Install the app (App Store submission in preparation) and enter the server address.</li>
+      <li>Grant microphone permission.</li>
+      <li>Record inside the app, then share or copy the transcribed text into the app you need — iOS does not let Malgeul type directly into other apps' text fields.</li>
     </ol>
     <p class="note" style="margin-top:14px;">Distributed directly via GitHub (not the Play Store), so Android may ask you to allow installs from this source and Play Protect may show a warning. Check that your download is from the official Releases page.</p>
     <p class="note" style="margin-top:8px;">Need help or want to send a log? Reach <a href="https://t.me/sulhee_log_bot">@sulhee_log_bot</a> on Telegram (fastest: History tab → Send log) or open a <a href="https://github.com/organist1004/malgeul/issues">GitHub Issue</a>.</p>
@@ -161,12 +178,12 @@
 
   <section class="card" id="ios">
     <h2>iOS / iPadOS <span class="pill" style="margin-left:8px;vertical-align:middle;">App Store Submission in Preparation</span></h2>
-    <p>The iOS and iPadOS app is complete and has been verified on real devices, and is now preparing for App Store submission. This page will be updated when it becomes available.</p>
+    <p>The iOS and iPadOS app is complete and has been verified on real devices, and is now preparing for App Store submission. This page will be updated when it becomes available. Requires iOS 16.0 or later on iPhone and iPadOS 16.0 or later on iPad.</p>
   </section>
 
   <section class="card" id="macos">
     <h2>macOS <span class="pill" style="margin-left:8px;vertical-align:middle;">Public Release in Preparation</span></h2>
-    <p>A menu-bar app for macOS that starts dictation with a global hotkey, transcribed by your own Mac. Recording and transcription have been verified on a real device, and a public release is in preparation.</p>
+    <p>A menu-bar app for macOS that starts dictation with a global hotkey, transcribed by your own Mac. Recording and transcription have been verified on a real device, and a public release is in preparation. Requires macOS 14.0 (Sonoma) or later.</p>
   </section>
 
   <section class="card">
