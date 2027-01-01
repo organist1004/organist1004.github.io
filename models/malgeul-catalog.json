@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "updated_at": "2027-01-01T08:00:00Z",
+  "catalog_id": "malgeul-official-v2",
+  "latest_server_version": "1.2.0",
+  "server_download_url": "https://organist.kr/updates/malgeul-server-1.2.0.tar.gz",
+  "server_sha256": "",
+  "models": [
+    {
+      "id": "whisper-large-v3-turbo-q5_0",
+      "engine": "whisper_cpp",
+      "family": "turbo",
+      "display_name_ko": "Whisper Large-v3 Turbo (빠른 기본 모델)",
+      "display_name_en": "Whisper Large-v3 Turbo (Fast Default)",
+      "version": "1.0.0",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "download_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin",
+      "format": "ggml",
+      "size_bytes": 574041195,
+      "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+      "license": "MIT",
+      "min_server_version": "1.0.0",
+      "min_ram_mb": 4096,
+      "accel_hint": "metal",
+      "recommended": true,
+      "deprecated": false,
+      "available": true,
+      "notes_ko": "일상 받아쓰기에 권장되는 빠른 기본 모델입니다 (상주 실행).",
+      "notes_en": "Recommended fast default model for daily dictation (resident)."
+    },
+    {
+      "id": "whisper-large-v3-q5_0",
+      "engine": "whisper_cpp",
+      "family": "regular",
+      "display_name_ko": "Whisper Large-v3 Regular (고정밀)",
+      "display_name_en": "Whisper Large-v3 Regular (High Accuracy)",
+      "version": "1.0.0",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "download_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-q5_0.bin",
+      "format": "ggml",
+      "size_bytes": 1081140203,
+      "sha256": "d75795ecff3f83b5faa89d1900604ad8c780abd5739fae406de19f23ecd98ad1",
+      "license": "MIT",
+      "min_server_version": "1.0.0",
+      "min_ram_mb": 8192,
+      "accel_hint": "metal",
+      "recommended": false,
+      "deprecated": false,
+      "available": true,
+      "notes_ko": "온디맨드(포트 8002)로 기동되며 10분 유휴 시 자동 해제됩니다.",
+      "notes_en": "Starts on demand (port 8002) and unloads after 10 min idle."
+    },
+    {
+      "id": "cohere-transcribe-2.0",
+      "engine": "cohere_onnx",
+      "family": "cohere",
+      "display_name_ko": "Cohere Transcribe 2.0 (다국어 고정밀)",
+      "display_name_en": "Cohere Transcribe 2.0 (Multilingual, High Accuracy)",
+      "version": "2.0.0",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/model.safetensors",
+      "format": "files",
+      "size_bytes": 4298331156,
+      "sha256": "fa297096a0ca09110b7d21c89a8987ed5e8bfbd377809221dd45f0da11319e30",
+      "license": "Apache-2.0",
+      "min_server_version": "1.0.0",
+      "min_ram_mb": 16384,
+      "accel_hint": "metal",
+      "recommended": false,
+      "deprecated": false,
+      "available": true,
+      "files": [
+        {
+          "path": "model.safetensors",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/model.safetensors",
+          "size_bytes": 4294823566,
+          "sha256": "fa297096a0ca09110b7d21c89a8987ed5e8bfbd377809221dd45f0da11319e30"
+        },
+        {
+          "path": "config.json",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/config.json",
+          "size_bytes": 1938,
+          "sha256": "ef82fbeab78cb16d616784ca68a0b718c1fefde75bb22de1703fb7a9fa006a68"
+        },
+        {
+          "path": "generation_config.json",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/generation_config.json",
+          "size_bytes": 250,
+          "sha256": "66f1c7bee7c16a0ec29b660a9c178693aa3aebc527b5b49491eae5485f947bf4"
+        },
+        {
+          "path": "processor_config.json",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/processor_config.json",
+          "size_bytes": 1187,
+          "sha256": "c6b8badb39b4621af0348edf9c2fca088ff178d8b6e664933c5023ced493b773"
+        },
+        {
+          "path": "tokenizer.json",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/tokenizer.json",
+          "size_bytes": 1816684,
+          "sha256": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/tokenizer_config.json",
+          "size_bytes": 4238,
+          "sha256": "9acb489676f6933e83f121cb0974d1f055b283dca5b7bf7c99cc647c7942abc3"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/special_tokens_map.json",
+          "size_bytes": 4086,
+          "sha256": "d385b32b139031cd70ae6d5010b6ad47803e4e5e672418a8e2a10353eddb09bf"
+        },
+        {
+          "path": "chat_template.jinja",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/chat_template.jinja",
+          "size_bytes": 1921,
+          "sha256": "54a355aeca36937a3152140f93316847497717c68bdcbd534ec0db154812746c"
+        },
+        {
+          "path": "fp8_scales.safetensors",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/fp8_scales.safetensors",
+          "size_bytes": 37400,
+          "sha256": "26f02a1ba8e685b6323d0baeaa712b15e2ae6630ed3c3ede747b74d77f10aa26"
+        },
+        {
+          "path": "alignment_tokenizer/tokenizer.json",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/alignment_tokenizer/tokenizer.json",
+          "size_bytes": 1639617,
+          "sha256": "f8cc0473d6eddf38289a2084c3a12bbf211911ff95819fe5f3ee43c113bb1587"
+        },
+        {
+          "path": "alignment_tokenizer/tokenizer_config.json",
+          "download_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/main/alignment_tokenizer/tokenizer_config.json",
+          "size_bytes": 269,
+          "sha256": "0c661b8af99274bf302673793b8e85ae90050d330a8be42cf121f61c64c75f68"
+        }
+      ],
+      "notes_ko": "공식 CohereLabs 저장소에서 파일 11개를 내려받아 파일마다 SHA-256을 검증합니다. 전용 서비스가 온디맨드(포트 8003)로 기동합니다.",
+      "notes_en": "Downloads 11 files from the official CohereLabs repository and verifies each file's SHA-256. Served on demand (port 8003) by the dedicated Cohere service."
+    }
+  ]
+}
