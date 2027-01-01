@@ -3,6 +3,27 @@
   "app_id": "windowpin",
   "notices": [
     {
+      "notice_id": "windowpin-1.0.2-release",
+      "type": "release",
+      "severity": "normal",
+      "published_at": "2027-01-01T05:54:01Z",
+      "title_ko": "제자리 1.0.2 업데이트",
+      "title_en": "WindowPin 1.0.2 update",
+      "summary_ko": "제자리 1.0.2입니다. 저장한 레이아웃 프로필을 메뉴에서 바로 덮어쓰고, 이름을 바꾸고, 지울 수 있는 프로필 관리 기능이 추가됐습니다.",
+      "summary_en": "WindowPin 1.0.2 adds profile management: overwrite, rename, or delete saved layout profiles right from the menu.",
+      "notes_url": "https://organist.kr/windowpin/",
+      "platforms": {
+        "macos": {
+          "latest_version": "1.0.2",
+          "latest_build": "10",
+          "min_safe_version": "0.0.0",
+          "download_url": "https://github.com/organist1004/windowpin/releases/download/v1.0.2/WindowPin_v1.0.2_macOS.zip",
+          "sha256": "8665cb67e11381b0986b48945b52d01e0a73bf6762b62b3408c57ae76aa572d6",
+          "size_bytes": 993778
+        }
+      }
+    },
+    {
       "notice_id": "windowpin-1.0.1-release",
       "type": "release",
       "severity": "normal",
