@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPT2Pro Web Converter</title>
+  <script>if(new URLSearchParams(location.search).get("lang")==="ko"){location.replace("../");}</script>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div id="ppt2pro-app" class="app-shell" data-lang="en" data-api-base="">
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <div class="brand">
+          <span class="brand-mark">P</span>
+          <span>PPT2Pro</span>
+          <span class="brand-sub">Web Converter</span>
+        </div>
+        <button id="browseBtn" type="button" class="btn">Open File</button>
+        <button id="convertBtn" type="button" class="btn btn-primary" disabled>Convert</button>
+        <a id="downloadLink" class="btn btn-primary hidden" href="#" download>Download Package</a>
+      </div>
+      <div class="toolbar-right">
+        <div class="segmented" role="group" aria-label="View mode">
+          <button id="viewGridBtn" type="button" class="seg-btn active">Grid</button>
+          <button id="viewListBtn" type="button" class="seg-btn">List</button>
+        </div>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../">한국어</a>
+          <a href="./" class="active">English</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span>Queue</span>
+          <span id="queueCount">0 items</span>
+        </div>
+        <ul id="itemList" class="queue-list">
+          <li class="queue-empty">Open and convert a PPTX deck to inspect detected items.</li>
+        </ul>
+      </aside>
+
+      <main class="canvas-area">
+        <div id="dropzone" class="dropzone-hero" role="button" tabindex="0" aria-label="Upload PPTX file">
+          <h1>Drop a .pptx deck here</h1>
+          <p class="dropzone-hint">Up to 100 MB · Up to 250 slides · Processed on our protected server with TTL auto-cleanup</p>
+          <button id="heroBrowseBtn" type="button" class="btn btn-primary">Choose File</button>
+          <input id="fileInput" type="file" accept=".pptx" class="hidden">
+          <div id="fileMeta" class="file-meta"></div>
+        </div>
+
+        <div id="errorBox" class="error-box hidden" role="alert"></div>
+
+        <div id="resultArea" class="hidden">
+          <div class="summary-strip" style="margin-bottom: 14px;">
+            <div class="metric-card">
+              <div class="metric-label">Slides</div>
+              <div id="metricSlides" class="metric-value">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Items</div>
+              <div id="metricItems" class="metric-value">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Previews</div>
+              <div id="metricPreviews" class="metric-value">0</div>
+            </div>
+          </div>
+
+          <section id="comparePanel" class="compare-panel hidden" style="margin-bottom: 14px;">
+            <div class="compare-head">
+              <span>1:1 Preview Compare</span>
+              <span id="compareTitle"></span>
+            </div>
+            <div class="compare-body">
+              <div class="compare-preview">
+                <img id="compareImg" alt="Preview" class="hidden">
+              </div>
+              <div class="compare-detail">
+                <div id="compareDetailTitle" style="font-weight: 700; margin-bottom: 6px;"></div>
+                <div id="compareDetailMeta" style="color: var(--muted); font-size: 12px;"></div>
+              </div>
+            </div>
+          </section>
+
+          <div id="previewGrid" class="preview-grid"></div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <div class="statusbar-left">
+        <span id="statusBadge" class="status-badge queued">Queued</span>
+        <span id="statusText">Ready</span>
+        <div class="progress-inline">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div>PPT2Pro · Protected Server Engine</div>
+    </footer>
+  </div>
+
+  <script>window.PPT2PRO_API_BASE = "https://macmini.tail645e7f.ts.net/api/v1";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
