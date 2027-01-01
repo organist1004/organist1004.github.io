@@ -7,8 +7,8 @@
   "published_at": "2026-12-29T17:04:20Z",
   "title_ko": "독자리 1.0.0 정식 릴리스",
   "title_en": "DockPin 1.0.0 official release",
-  "summary_ko": "독자리 1.0.0 정식 릴리스입니다. 디스플레이 재연결과 잠자기 복귀 때 앵커 화면으로 자동 재고정되고, 한글 환경에서는 앱 이름이 '독자리'로 표시됩니다. Automator 스크립트도 1.0으로 맞췄습니다.",
-  "summary_en": "DockPin 1.0.0 is the first official release: the Dock re-anchors automatically after display reconnects and wake, the app name is localized in Korean environments, and the Automator scripts are updated to 1.0.",
+  "summary_ko": "독자리 1.0.0 정식 릴리스입니다. 디스플레이 재연결과 잠자기 복귀 때 앵커 화면으로 자동 재고정되고, 한글 환경에서는 앱 이름이 '독자리'로 표시됩니다. Automator 스크립트도 1.0.0으로 맞췄습니다.",
+  "summary_en": "DockPin 1.0.0 is the first official release: the Dock re-anchors automatically after display reconnects and wake, the app name is localized in Korean environments, and the Automator scripts are updated to 1.0.0.",
   "notes_url": "https://organist.kr/dockpin/",
   "platforms": {
     "macos": {
