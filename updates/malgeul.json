@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "app_id": "malgeul",
-  "notice_id": "malgeul-1.0.0-release",
+  "notice_id": "malgeul-macos-1.0.0-release",
   "type": "release",
   "severity": "normal",
-  "published_at": "2026-12-29T02:39:48Z",
+  "published_at": "2027-01-01T06:09:28Z",
   "expires_at": null,
-  "title_ko": "말글 v1.0.0 정식 출시",
-  "title_en": "Malgeul v1.0.0 official release",
-  "summary_ko": "말글 정식 1.0 버전이 출시되었습니다. 폴더블 접힘·펼침 공통 버튼의 상대 크기를 전체 화면 끝까지 정렬하고 화면비 기반 form 판정을 적용했으며, 3채널 진단 로그 표준(보내기 버튼)을 반영했습니다.",
-  "summary_en": "Malgeul v1.0.0 is officially released with full-edge relative button sizing across folded and unfolded foldable displays, aspect-ratio form detection, and the 3-channel diagnostic log sharing standard.",
+  "title_ko": "말글 macOS v1.0.0 정식 출시",
+  "title_en": "Malgeul for macOS v1.0.0 official release",
+  "summary_ko": "말글 macOS 버전이 1.0.0 정식으로 출시되었습니다. 신규 앱 아이콘, 메뉴바 아이콘 클릭 동작 안정화, 시스템 알림에도 유지되는 HUD를 포함하며, Developer ID 서명과 Apple 공증을 마쳤습니다.",
+  "summary_en": "Malgeul for macOS reaches its official 1.0.0 release, featuring the new app icon, stabilized menu bar icon click behavior, and a HUD that persists through system notifications. Signed with Developer ID and notarized by Apple.",
   "notes_url": "https://organist.kr/malgeul/",
-  "release_url": "https://github.com/organist1004/malgeul/releases/tag/v1.0.0",
+  "release_url": "https://github.com/organist1004/malgeul/releases/tag/v1.0.0-macos",
   "platforms": {
     "android": {
       "latest_version": "1.0.0",
@@ -22,8 +22,11 @@
       "size_bytes": 2099219
     },
     "macos": {
-      "latest_version": "0.10.5",
-      "latest_build": 16
+      "latest_version": "1.0.0",
+      "latest_build": 19,
+      "download_url": "https://github.com/organist1004/malgeul/releases/download/v1.0.0-macos/Malgeul_v1.0.0_macOS.zip",
+      "sha256": "f202b8040d9bf76ab23b2d984cfdfc46db9beabccc54b85a2f13e9b25181d04b",
+      "size_bytes": 849985
     },
     "ios": {
       "latest_version": "1.1.4",
