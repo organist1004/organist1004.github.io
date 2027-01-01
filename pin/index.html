@@ -38,6 +38,16 @@
 }
 @media (max-width: 780px) { .pin-family-banner { grid-template-columns: 1fr; padding: 22px 20px; } }
 .pin-family-art { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+.pin-merge { position: relative; width: 112px; height: 112px; margin-bottom: 14px; }
+.pin-merge .pm-icon { position: absolute; left: 30px; top: 30px; width: 52px; height: 52px; border-radius: 13px; object-fit: cover; box-shadow: 0 2px 10px rgba(24, 19, 38, 0.14); animation: pin-merge-move 6s ease-in-out infinite; }
+.pin-merge .pm-dock { --pm-from: translate(-30px, 8px); z-index: 1; }
+.pin-merge .pm-disp { --pm-from: translate(0, -26px); z-index: 2; }
+.pin-merge .pm-win { --pm-from: translate(30px, 8px); z-index: 1; }
+.pin-merge .pm-merged { position: absolute; left: 0; top: 0; width: 112px; height: 112px; border-radius: 24px; object-fit: cover; box-shadow: 0 2px 10px rgba(24, 19, 38, 0.14); opacity: 0; animation: pin-merge-join 6s ease-in-out infinite; }
+[data-theme="dark"] .pin-merge .pm-icon, [data-theme="dark"] .pin-merge .pm-merged { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
+@keyframes pin-merge-move { 0%, 18% { transform: var(--pm-from); opacity: 1; } 38%, 62% { transform: translate(0, 0) scale(.92); opacity: 0; } 82%, 100% { transform: var(--pm-from); opacity: 1; } }
+@keyframes pin-merge-join { 0%, 30% { opacity: 0; transform: scale(.88); } 45%, 60% { opacity: 1; transform: scale(1); } 76%, 100% { opacity: 0; transform: scale(.88); } }
+@media (prefers-reduced-motion: reduce) { .pin-merge .pm-icon { animation: none; opacity: 0; } .pin-merge .pm-merged { animation: none; opacity: 1; transform: none; } }
 
 .pin-grid-3 {
   display: grid;
@@ -276,7 +286,7 @@ img.pin-mini-icon {
             <h2>DockPin</h2>
           </div>
         </div>
-        <span class="pill">v1.0.0 · Official release · Automator v1.0.0</span>
+        <span class="pill">v1.0.1 · Official release · Automator v1.0.0</span>
         <p>Locks your macOS Dock to a chosen monitor so it stops jumping when your cursor brushes another display’s bottom edge.</p>
         <div class="pin-meta-line"><strong>App:</strong> Continuous auto-lock &amp; reconnect<br><strong>Automator:</strong> Zero-install one-shot pull</div>
       </div>
@@ -291,7 +301,7 @@ img.pin-mini-icon {
             <h2>DisplayPin</h2>
           </div>
         </div>
-        <span class="pill">v1.0.0 · Official release · Automator v1.0.0</span>
+        <span class="pill">v1.0.1 · Official release · Automator v1.0.0</span>
         <p>Save and reapply named display arrangement profiles read directly from macOS System Settings — with Safe Abort when a screen is missing.</p>
         <div class="pin-meta-line"><strong>App:</strong> Named profiles &amp; Safe Abort<br><strong>Automator:</strong> Lightweight <code>displayplacer</code> wrapper</div>
       </div>
@@ -306,7 +316,7 @@ img.pin-mini-icon {
             <h2>WindowPin</h2>
           </div>
         </div>
-        <span class="pill">v1.0.0 · Official release · Automator v1.0.0</span>
+        <span class="pill">v1.0.1 · Official release · Automator v1.0.0</span>
         <p>Save and restore multi-monitor window layouts reliably — built with off-main-thread Swift actors to stay responsive around slow Electron apps.</p>
         <div class="pin-meta-line"><strong>App:</strong> Circuit breaker, 8-status diagnostics<br><strong>Automator:</strong> JXA/AppleScript quick script</div>
       </div>
@@ -315,9 +325,9 @@ img.pin-mini-icon {
   </section>
 
   <section class="card">
-    <img class="pin-family-icon" src="../assets/icons/pin/pinsuite.png" alt="PinSuite unified menu icon" width="112" height="112" loading="lazy" style="width:112px;height:112px;border-radius:24px;margin-bottom:14px">
+    <div class="pin-merge" role="img" aria-label="PinSuite unified menu icon"><img class="pm-icon pm-dock" src="../assets/icons/pin/dockpin.png" alt="" width="52" height="52" loading="lazy"><img class="pm-icon pm-disp" src="../assets/icons/pin/displaypin.png" alt="" width="52" height="52" loading="lazy"><img class="pm-icon pm-win" src="../assets/icons/pin/windowpin.png" alt="" width="52" height="52" loading="lazy"><img class="pm-merged" src="../assets/icons/pin/pinsuite.png" alt="" width="112" height="112" loading="lazy"></div>
     <h2>Run them together, and one icon controls them all</h2>
-    <p>When two or more Pin apps are running at the same time, PinSuite gathers them into a single menu bar icon. Open it, and each running app's own menu is right there as a submenu — the same items, just under one icon.</p>
+    <p>When two or more Pin apps are running at the same time, the apps themselves merge into a single menu bar icon — there is no separate PinSuite app to install. Whichever app launched first hosts the unified icon, and each running app's own menu is right there as a submenu — the same items, just under one icon.</p>
     <ul class="features">
       <li><strong>Only when you run more than one</strong> — with a single Pin app running, nothing changes: that app keeps its own icon and menu, exactly as before.</li>
       <li><strong>Follows what is running</strong> — quit an app and it leaves the unified menu. When only one app remains, the unified icon steps aside and that app's own icon returns; launch another Pin app and the unified icon comes back.</li>

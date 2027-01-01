@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "app_id": "displaypin",
+  "notice_id": "displaypin-1.0.1-release",
+  "type": "release",
+  "severity": "normal",
+  "published_at": "2027-01-01T03:52:53Z",
+  "title_ko": "화면자리 1.0.1 정식 릴리스",
+  "title_en": "DisplayPin 1.0.1 official release",
+  "summary_ko": "화면자리 1.0.1 정식 릴리스입니다. 통합 메뉴가 세 앱에 내장돼 별도 PinSuite 앱이 필요 없어졌습니다. 먼저 실행된 앱이 통합 메뉴를 맡고, 하나만 남으면 자기 메뉴 막대 아이콘으로 돌아옵니다.",
+  "summary_en": "DisplayPin 1.0.1 is the first official release. The unified menu is now built into all three Pin apps, so the separate PinSuite app is no longer needed. The first app launched hosts the combined menu, and when only one app remains it returns to its own menu bar icon.",
+  "notes_url": "https://organist.kr/displaypin/",
+  "platforms": {
+    "macos": {
+      "latest_version": "1.0.1",
+      "latest_build": 12,
+      "min_safe_version": "1.0.1",
+      "download_url": "https://github.com/organist1004/displaypin/releases/download/v1.0.1/DisplayPin_v1.0.1_macOS.zip",
+      "sha256": "411a275f99c7dbf3e7e829b667a148d241526f3dc08b550e49130767db284302",
+      "size_bytes": 643419
+    }
+  }
+}

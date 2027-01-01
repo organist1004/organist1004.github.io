@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
   "app_id": "dockpin",
-  "notice_id": "dockpin-1.0.0-release",
+  "notice_id": "dockpin-1.0.1-release",
   "type": "release",
   "severity": "normal",
-  "published_at": "2026-12-29T17:04:20Z",
-  "title_ko": "독자리 1.0.0 정식 릴리스",
-  "title_en": "DockPin 1.0.0 official release",
-  "summary_ko": "독자리 1.0.0 정식 릴리스입니다. 디스플레이 재연결과 잠자기 복귀 때 앵커 화면으로 자동 재고정되고, 한글 환경에서는 앱 이름이 '독자리'로 표시됩니다. Automator 스크립트도 1.0.0으로 맞췄습니다.",
-  "summary_en": "DockPin 1.0.0 is the first official release: the Dock re-anchors automatically after display reconnects and wake, the app name is localized in Korean environments, and the Automator scripts are updated to 1.0.0.",
+  "published_at": "2027-01-01T03:52:53Z",
+  "title_ko": "독자리 1.0.1 업데이트",
+  "title_en": "DockPin 1.0.1 update",
+  "summary_ko": "독자리 1.0.1입니다. 통합 메뉴가 세 앱에 내장돼 별도 PinSuite 앱이 필요 없어졌습니다. 먼저 실행된 앱이 통합 메뉴를 맡고, 하나만 남으면 자기 메뉴 막대 아이콘으로 돌아옵니다.",
+  "summary_en": "DockPin 1.0.1. The unified menu is now built into all three Pin apps, so the separate PinSuite app is no longer needed. The first app launched hosts the combined menu, and when only one app remains it returns to its own menu bar icon.",
   "notes_url": "https://organist.kr/dockpin/",
   "platforms": {
     "macos": {
-      "latest_version": "1.0.0",
-      "latest_build": 100,
+      "latest_version": "1.0.1",
+      "latest_build": 102,
       "min_safe_version": "1.0.0",
-      "download_url": "https://github.com/organist1004/dockpin/releases/download/v1.0.0/DockPin_v1.0.0_macOS.zip",
-      "sha256": "daa1646b89ee8b2e110e088cb07713a67e3ad518b47928c39dba6eaab466dbd3",
-      "size_bytes": 73092
+      "download_url": "https://github.com/organist1004/dockpin/releases/download/v1.0.1/DockPin_v1.0.1_macOS.zip",
+      "sha256": "f4d596c8bb38c73381af7dac4c975f0f05a8f2961bfcc7a392a653c6e1919e3c",
+      "size_bytes": 539499
     }
   }
 }
