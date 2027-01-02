@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
   "app_id": "malgeul",
-  "notice_id": "malgeul-macos-1.0.0-release",
+  "notice_id": "malgeul-1.0.2-1.1.6-words",
   "type": "release",
   "severity": "normal",
-  "published_at": "2027-01-01T06:09:28Z",
+  "published_at": "2027-01-02T05:54:00Z",
   "expires_at": null,
-  "title_ko": "말글 macOS v1.0.0 정식 출시",
-  "title_en": "Malgeul for macOS v1.0.0 official release",
-  "summary_ko": "말글 macOS 버전이 1.0.0 정식으로 출시되었습니다. 신규 앱 아이콘, 메뉴바 아이콘 클릭 동작 안정화, 시스템 알림에도 유지되는 HUD를 포함하며, Developer ID 서명과 Apple 공증을 마쳤습니다.",
-  "summary_en": "Malgeul for macOS reaches its official 1.0.0 release, featuring the new app icon, stabilized menu bar icon click behavior, and a HUD that persists through system notifications. Signed with Developer ID and notarized by Apple.",
+  "title_ko": "말글 Android v1.0.2 · iOS v1.1.6 업데이트",
+  "title_en": "Malgeul Android v1.0.2 · iOS v1.1.6 update",
+  "summary_ko": "서버 공유 사용자 단어에서 이미 등록된 단어를 추가하면 안내가 표시되고, 목록이 기존 항목으로 스크롤되며 하이라이트됩니다. 단어 대조는 공백을 정리하고 대소문자를 무시합니다. iOS는 앱스토어 심사 중인 1.1.4 다음 제출로 이어집니다.",
+  "summary_en": "In server-shared custom words, adding an already-registered word now shows a notice, scrolls the list to the existing entry, and highlights it. Matching trims whitespace and ignores case. iOS follows with the next App Store submission after the 1.1.4 review.",
   "notes_url": "https://organist.kr/malgeul/",
-  "release_url": "https://github.com/organist1004/malgeul-macos/releases/tag/v1.0.0-macos",
+  "release_url": "https://github.com/organist1004/malgeul/releases/tag/v1.0.2",
   "platforms": {
     "android": {
-      "latest_version": "1.0.0",
-      "latest_build": 96,
+      "latest_version": "1.0.2",
+      "latest_build": 98,
       "min_safe_version": "0.9.0",
-      "download_url": "https://github.com/organist1004/malgeul/releases/download/v1.0.0/malgeul_v1.0.0.apk",
-      "sha256": "114df8f5f4dbcf0ff6233aae356e684062cd73eefb4bb2d1b441e8e2eecd1720",
-      "size_bytes": 2099219
+      "download_url": "https://github.com/organist1004/malgeul/releases/download/v1.0.2/malgeul_v1.0.2.apk",
+      "sha256": "28bf7f7afbb5551db3eb9687684ca0ee0f16f7c44e4b3c30ebc8cf2b446fce2e",
+      "size_bytes": 2119699
     },
     "macos": {
       "latest_version": "1.0.0",
@@ -29,8 +29,8 @@
       "size_bytes": 849985
     },
     "ios": {
-      "latest_version": "1.1.4",
-      "latest_build": 10
+      "latest_version": "1.1.6",
+      "latest_build": 12
     }
   }
 }
